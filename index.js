@@ -88,7 +88,7 @@ const pairingCode = config.enableLocalPairing && !process.argv.includes("--qr-co
 const useMobile = process.argv.includes("--mobile");
 let rl = null;
 let rlClosed = false;
-if (process.stdin.isTTY && !/^\\d{10,15}$/.test(phoneNumber)) {
+if (process.stdin.isTTY && !/^\d{10,15}$/.test(phoneNumber)) {
     rl = readline.createInterface({
         input: process.stdin,
         output: process.stdout
@@ -360,8 +360,8 @@ async function startQasimDev() {
             if (useMobile)
                 throw new Error('Cannot use pairing code with mobile api');
             let phoneNumberInput = phoneNumber;
-            if (!/^\\d{10,15}$/.test(phoneNumberInput) && rl && !rlClosed) {
-                phoneNumberInput = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number 😍\\nFormat: 8801XXXXXXXXX (country code, without + or spaces) : `)));
+            if (!/^\d{10,15}$/.test(phoneNumberInput) && rl && !rlClosed) {
+                phoneNumberInput = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number 😍\nFormat: 8801XXXXXXXXX (country code, without + or spaces) : `)));
             }
             phoneNumberInput = String(phoneNumberInput || '').replace(/[^0-9]/g, '');
             const pn = phoneNumberInput ? PhoneNumber(`+${phoneNumberInput}`) : null;
