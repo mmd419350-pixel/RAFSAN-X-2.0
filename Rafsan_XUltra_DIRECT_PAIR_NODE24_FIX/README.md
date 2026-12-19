@@ -8,11 +8,11 @@
 
 <br/>
 
-[![Version](https://img.shields.io/badge/Version-7.1.0-blue?style=for-the-badge&logo=github)](https://github.com/Rafsan-Xtech2/Rafsan-X)
+[![Version](https://img.shields.io/badge/Version-7.1.0-blue?style=for-the-badge&logo=github)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![WhatsApp](https://img.shields.io/badge/Baileys-7.x-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Stars](https://img.shields.io/github/stars/Rafsan-Xtech2/Rafsan-X?style=for-the-badge&logo=starship&color=gold)](https://github.com/Rafsan-Xtech2/Rafsan-X/stargazers)
-[![Forks](https://img.shields.io/github/forks/Rafsan-Xtech2/Rafsan-X?style=for-the-badge&logo=git&color=orange)](https://github.com/Rafsan-Xtech2/Rafsan-X/network/members)
+[![Stars](https://img.shields.io/github/stars/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=starship&color=gold)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/stargazers)
+[![Forks](https://img.shields.io/github/forks/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=git&color=orange)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/network/members)
 
 <br/>
 
@@ -112,12 +112,12 @@
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X.git
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
 cd Rafsan-X
 npm install
 cp sample.env .env
 # Edit .env → add SESSION_ID and OWNER_NUMBER
-# Optional: SUDO_NUMBERS=8801787638926
+# Optional: set SUDO_NUMBERS privately in the hosting panel (no + sign)
 npm start
 ```
 
@@ -158,7 +158,7 @@ DB_URL=                          # SQLite: ./data/baileys.db
 
 ```bash
 # 1. Clone
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X.git
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
 cd Rafsan-X
 
 # 2. Install dependencies
@@ -175,7 +175,7 @@ npm start
 ### One-Line VPS Installer
 
 ```bash
-sudo bash <(curl -fsSL https://raw.githubusercontent.com/Rafsan-Xtech2/Rafsan-X/main/lib/install.sh)
+sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/install.sh)
 ```
 > [!IMPORTANT]
 > This automatically installs Node.js 20, ffmpeg, libvips, libwebp, PM2, clones the repo, builds it, and sets up data files.
@@ -207,7 +207,7 @@ apt update && apt upgrade -y
 apt install -y git ffmpeg build-essential libvips-dev webp nodejs npm curl
 
 # Clone and setup
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X.git
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
 cd Rafsan-X
 npm install
 cp sample.env .env && nano .env
@@ -237,7 +237,7 @@ npm start
 
 **One-line install (recommended):**
 ```bash
-sudo bash <(curl -fsSL https://raw.githubusercontent.com/Rafsan-Xtech2/Rafsan-X/main/lib/install.sh)
+sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/install.sh)
 ```
 
 **Manual:**
@@ -245,7 +245,7 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/Rafsan-Xtech2/Rafsan-X/
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X.git
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
 cd Rafsan-X
 npm install
 cp sample.env .env && nano .env
@@ -277,7 +277,7 @@ sudo apt update
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X.git
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
 cd Rafsan-X
 npm install
 cp sample.env .env && nano .env
@@ -293,13 +293,13 @@ npm start
 > The repo includes pre-configured `.replit` and `replit.nix`.
 
 1. Go to [replit.com](https://replit.com) → **Create Repl** → **Import from GitHub**
-2. Paste: `https://github.com/GlobalTechInfo/MEGA-MD`
+2. Paste: `https://github.com/mmd419350-pixel/RAFSAN-X-2.0`
 3. Open **Secrets** tab (🔒) and add:
 
    | Key | Value |
    |---|---|
-   | `SESSION_ID` | `Rafsan-Xtech2/Rafsan-X_your_gist_id` |
-   | `OWNER_NUMBER` | `234001234567` |
+   | `SESSION_ID` | `mmd419350-pixel/RAFSAN-X-2.0_your_gist_id` |
+   | `OWNER_NUMBER` | `YOUR_COUNTRY_CODE_NUMBER` |
 
 4. Click **Run**
 
@@ -322,7 +322,7 @@ npm start
 
 **One-line Deployer:**
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/Rafsan-Xtech2/Rafsan-X/main/lib/heroku.sh)
+bash <(curl -s https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/heroku.sh)
 ```
 **Manual:**
 ```bash
@@ -330,8 +330,8 @@ heroku login
 heroku create your-bot-name
 heroku stack:set container
 
-heroku config:set SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id
-heroku config:set OWNER_NUMBER=234001234567
+heroku config:set SESSION_ID=mmd419350-pixel/RAFSAN-X-2.0_your_gist_id
+heroku config:set OWNER_NUMBER=YOUR_COUNTRY_CODE_NUMBER
 heroku config:set MONGO_URL=your_mongodb_url   # Recommended
 
 git push heroku main
@@ -376,8 +376,8 @@ heroku logs --tail
 
    | Key | Value |
    |---|---|
-   | `SESSION_ID` | `Rafsan-Xtech2/Rafsan-X_your_gist_id` |
-   | `OWNER_NUMBER` | `234001234567` |
+   | `SESSION_ID` | `mmd419350-pixel/RAFSAN-X-2.0_your_gist_id` |
+   | `OWNER_NUMBER` | `YOUR_COUNTRY_CODE_NUMBER` |
 
 5. Railway auto-builds via `Dockerfile` and deploys
 
@@ -405,7 +405,7 @@ heroku logs --tail
 
 **One-line Deployer:**
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/Rafsan-Xtech2/Rafsan-X/main/lib/fly.sh)
+bash <(curl -s https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/fly.sh)
 ```
 **Manual:**
 ```bash
@@ -413,8 +413,8 @@ curl -L https://fly.io/install.sh | sh
 fly auth login
 
 fly launch --no-deploy
-fly secrets set SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id
-fly secrets set OWNER_NUMBER=234001234567
+fly secrets set SESSION_ID=mmd419350-pixel/RAFSAN-X-2.0_your_gist_id
+fly secrets set OWNER_NUMBER=YOUR_COUNTRY_CODE_NUMBER
 fly deploy
 
 fly logs   # View logs
@@ -436,8 +436,8 @@ docker build -t Rafsan-X .
 
 # Run
 docker run -d \
-  -e SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id \
-  -e OWNER_NUMBER=234001234567 \
+  -e SESSION_ID=mmd419350-pixel/RAFSAN-X-2.0_your_gist_id \
+  -e OWNER_NUMBER=YOUR_COUNTRY_CODE_NUMBER \
   -p 5000:5000 \
   --name Rafsan-X \
   Rafsan-X
@@ -591,7 +591,7 @@ export default {
 ### Bot not connecting
 
 > [!IMPORTANT]
-> - Verify `SESSION_ID` starts with `GlobalTechInfo/Rafsan-X_`
+> - Verify `SESSION_ID` starts with `mmd419350-pixel/RAFSAN-X-2.0_`
 > - If using `PAIRING_NUMBER`, link within 60 seconds of the code appearing
 > - Reset session and reconnect: `npm run reset-session && npm start`
 
@@ -673,7 +673,7 @@ npm run test:watch      # Watch mode during development
 
 [![Telegram](https://img.shields.io/badge/Telegram-FF0000?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/example)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbBvGgyFsn0alyIDjw0z)
-[![GitHub Issues](https://img.shields.io/badge/GitHub_Issues-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rafsan-Xtech2/Rafsan-X/issues)
+[![GitHub Issues](https://img.shields.io/badge/GitHub_Issues-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/issues)
 
 </div>
 
