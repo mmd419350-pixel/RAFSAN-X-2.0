@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=22&pause=1000&color=25D366&center=true&vCenter=true&width=600&lines=Multi-Device+WhatsApp+Bot;250%2B+Commands+%26+Counting;Plugin+Architecture+%7C+Auto-Loading;Deploy+Anywhere+in+Minutes)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=22&pause=1000&color=25D366&center=true&vCenter=true&width=600&lines=Multi-Device+WhatsApp+Bot;350%2B+Commands+%26+Counting;Plugin+Architecture+%7C+Auto-Loading;Deploy+Anywhere+in+Minutes)](https://git.io/typing-svg)
 
 <br/>
 
@@ -16,7 +16,7 @@
 
 <br/>
 
-**250+ Commands · Multi-Platform · Multi-Database · Plugin Architecture**
+**350+ Commands · Multi-Platform · Multi-Database · Plugin Architecture**
 
 <br/>
 
@@ -77,7 +77,7 @@
 | | Feature | Description |
 |---|---|---|
 | 🔌 | **Auto-loading Plugins** | Drop a `.ts` file in `plugins/` — it loads automatically, zero registration |
-| 💬 | **250+ Commands** | Group management, privacy, moderation, fun, AI, media, utilities |
+| 💬 | **350+ Commands** | Group management, privacy, moderation, fun, AI, media, utilities |
 | 🗄️ | **5 Storage Backends** | MongoDB, PostgreSQL, MySQL, SQLite, or JSON files |
 | 🛡️ | **Group Protection** | Anti-spam, bad word filter, link detection, anti-tag abuse |
 | 👑 | **Role System** | Owner, Sudo, Admin, and User permission levels |
@@ -504,8 +504,8 @@ DB_URL=./data/baileys.db
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `SESSION_ID` | ✅ *one of* | — | From mega-pairing.onrender.com |
-| `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Phone number for terminal pairing; set privately if using pairing |
-| `OWNER_NUMBER` | ❌ | *(empty)* | Your WhatsApp number, country code included, no `+`; set privately in hosting Variables |
+| `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Phone number for terminal pairing; set privately if using pairing |\n| `UPDATE_URL` | ❌ | *(empty)* | Trusted HTTPS ZIP URL used by `.update` when Git is unavailable |
+| `OWNER_NUMBER` | ❌ | *(empty)* | Owner WhatsApp number, country code included, no `+`; set privately in hosting Variables |
 | `BOT_NAME` | ❌ | `RAFSAN-X-2.0` | Bot display name |
 | `BOT_OWNER` | ❌ | `Rafsan Talukder` | Owner display name |
 | `PACKNAME` | ❌ | `RAFSAN-X-2.0` | Sticker pack name |
@@ -522,6 +522,32 @@ DB_URL=./data/baileys.db
 | `DB_URL` | ❌ | — | SQLite file path |
 | `CLEANUP_INTERVAL` | ❌ | `3600000` | Temp cleanup interval (ms) |
 | `STORE_WRITE_INTERVAL` | ❌ | `10000` | Store write interval (ms) |
+
+---
+
+## 🔄 Owner-only Update System
+
+The bot includes an owner-only `.update` command (alias: `.upgrade`).
+
+- On a Git clone, `.update` fetches the latest `origin/main` commit, updates dependencies, and restarts the process.
+- On hosts without a `.git` directory, configure `UPDATE_URL` with a trusted HTTPS ZIP archive URL for this repository. Then use `.update`.
+- Keep `UPDATE_URL` in the hosting panel's private environment variables. Only the main owner can run the command.
+- Back up your project and database before updating. Do not run updates from unknown URLs.
+
+Example ZIP URL:
+
+```text
+https://github.com/mmd419350-pixel/RAFSAN-X-2.0/archive/refs/heads/main.zip
+```
+
+Add this variable in the hosting panel:
+
+```env
+UPDATE_URL=https://github.com/mmd419350-pixel/RAFSAN-X-2.0/archive/refs/heads/main.zip
+```
+
+> [!WARNING]
+> The ZIP updater replaces application files. Keep session and database data backed up. Git updates should be run from a clean working tree.
 
 ---
 
@@ -708,3 +734,10 @@ Set `SUDO_NUMBERS` to comma-separated WhatsApp numbers (country code, no `+`) in
 - Reply to an image with `.setbotmenuimage` — main-owner only; replaces the menu thumbnail.
 - `.kickadmins` — group-admin only; demotes and removes other admins while protecting the bot, main owner and command user.
 - `.groupstatus` — posts a group status when supported by the installed Baileys build.
+
+
+## 🔐 Project & Owner Privacy
+
+Owner phone numbers, session IDs, API tokens, and database credentials must stay in private hosting environment variables or an untracked `.env` file. Never publish them in this README, source files, screenshots, or issue reports.
+
+For source-code access control, set the GitHub repository visibility to **Private** in **Settings → General → Change repository visibility** and review collaborator access. A public repository cannot prevent people from copying code already published. The current MIT license also permits reuse under its terms; review and replace it with an appropriate license before relying on private-use restrictions.
