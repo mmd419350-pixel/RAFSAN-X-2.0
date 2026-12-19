@@ -37,7 +37,8 @@ const config = {
     enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'true').toLowerCase() === 'true',
     updateZipUrl: process.env.UPDATE_URL || '',
     ytChannel: process.env.YT_CHANNEL || 'xafsan',
-    sessionId: process.env.SESSION_ID || '',
+    sessionId: String(process.env.SESSION_ID || '').trim(),
+    sessionUrl: String(process.env.SESSION_URL || '').trim(),
     pairingNumber: String(process.env.PAIRING_NUMBER || ownerNumber).replace(/[^0-9]/g, ''),
     // Performance
     port: Number(process.env.PORT) || 5000,
