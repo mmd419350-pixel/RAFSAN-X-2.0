@@ -98,7 +98,7 @@
 | Requirement | Version | Notes |
 |---|---|---|
 | ![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white) | **24.x (recommended and pinned)** | Required |
-| ![npm](https://img.shields.io/badge/npm-8%2B-CB3837?logo=npm&logoColor=white) | 10.x or higher | Included with Node.js |
+| ![npm](https://img.shields.io/badge/npm-10%2B-CB3837?logo=npm&logoColor=white) | 10.x or higher | Included with Node.js |
 | ![Git](https://img.shields.io/badge/Git-latest-F05032?logo=git&logoColor=white) | Any recent | For cloning |
 | ![ffmpeg](https://img.shields.io/badge/ffmpeg-latest-007808?logo=ffmpeg&logoColor=white) | Latest | Media processing |
 | ![libvips](https://img.shields.io/badge/libvips-latest-blueviolet) | Latest | Image processing |
@@ -178,12 +178,12 @@ npm start
 sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/install.sh)
 ```
 > [!IMPORTANT]
-> This automatically installs Node.js 22, ffmpeg, libvips, libwebp, PM2, clones the repo, builds it, and sets up data files.
+> This automatically installs Node.js 24, ffmpeg, libvips, libwebp, PM2, clones the repo, builds it, and sets up data files.
 
 ```bash
 # After install:
 nano /root/RAFSAN-X-2.0/.env
-cd /root/RAFSAN-X-2.0 && pm2 start index.js --name Rafsan-X
+cd /root/RAFSAN-X-2.0 && pm2 start index.js --name rafsan-x-2-0
 pm2 save && pm2 startup
 ```
 
@@ -260,9 +260,9 @@ pm2 save && pm2 startup
 
 | Command | Description |
 |---|---|
-| `pm2 logs Rafsan-X` | Live logs |
-| `pm2 restart Rafsan-X` | Restart |
-| `pm2 stop Rafsan-X` | Stop |
+| `pm2 logs rafsan-x-2-0` | Live logs |
+| `pm2 restart rafsan-x-2-0` | Restart |
+| `pm2 stop rafsan-x-2-0` | Stop |
 | `pm2 status` | Status overview |
 
 ---
@@ -439,7 +439,7 @@ docker run -d \
   -e SESSION_ID=mmd419350-pixel/RAFSAN-X-2.0_your_gist_id \
   -e OWNER_NUMBER=YOUR_COUNTRY_CODE_NUMBER \
   -p 5000:5000 \
-  --name Rafsan-X \
+  --name rafsan-x-2-0 \
   Rafsan-X
 
 # Logs
