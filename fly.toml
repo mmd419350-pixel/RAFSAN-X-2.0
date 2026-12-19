@@ -1,4 +1,4 @@
-app = "Rafsan-bbz"
+app = "rafsan-x-2-0"
 primary_region = "iad"
 
 [build]
@@ -6,11 +6,13 @@ primary_region = "iad"
 
 [env]
   PORT = "5000"
-  BOT_NAME = "Rafsan-bbz"
+  BOT_NAME = "RAFSAN-X-2.0"
   COMMAND_MODE = "public"
-  TIMEZONE = "Africa/Lagos"
+  TIMEZONE = "Asia/Dhaka"
   SESSION_ID = ""
-  OWNER_NUMBER = "234000000000"
+  OWNER_NUMBER = ""
+  PAIRING_NUMBER = ""
+  SESSION_URL = ""
   MONGO_URL = ""
   POSTGRES_URL = ""
   MYSQL_URL = ""
