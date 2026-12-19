@@ -1,5 +1,5 @@
 {
-  "name": "Rafsan-XUltra",
+  "name": "rafsan-x-2.0",
   "version": "7.1.0",
   "description": "High performance multi-device WhatsApp bot",
   "type": "module",
@@ -29,22 +29,21 @@
   "keywords": [
     "whatsapp-bot",
     "baileys-bot",
-    "Rafsan-XUltra",
-    "Rafsan-XUltra",
+    "RAFSAN-X-2.0",
     "multi-device",
     "nodejs-bot",
     "javascript-bot"
   ],
-  "homepage": "https://github.com/Rafsan-Xtech2/Rafsan-X",
+  "homepage": "https://github.com/mmd419350-pixel/RAFSAN-X-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rafsan-Xtech2/Rafsan-X.git"
+    "url": "git+https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git"
   },
   "bugs": {
-    "url": "https://github.com/Rafsan-Xtech2/Rafsan-X/issues"
+    "url": "https://github.com/mmd419350-pixel/RAFSAN-X-2.0/issues"
   },
   "license": "MIT",
-  "author": "Rafsan-XUltra",
+  "author": "Rafsan Talukder",
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "^7.0.0-rc.9",
