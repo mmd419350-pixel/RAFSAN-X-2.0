@@ -10,6 +10,8 @@ const config = {
     botName: process.env.BOT_NAME || 'RAFSAN-X 2.0',
     botOwner: process.env.BOT_OWNER || 'RAFSAN-X 2.0',
     ownerNumber: process.env.OWNER_NUMBER || '8801787638926',
+    // Local WhatsApp number pairing (set PAIRING_NUMBER in the environment)
+    enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'true').toLowerCase() === 'true',
     // Sudo users (comma-separated WhatsApp numbers, country code, no +)
     sudoNumbers: (process.env.SUDO_NUMBERS || '8801787638926').split(',').map(n => n.replace(/\D/g, '')).filter(Boolean),
     author: process.env.AUTHOR || 'RAFSAN-X 2.0',
@@ -25,14 +27,13 @@ const config = {
     // Links
     channelLink: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36',
     telegramPairLink: process.env.TELEGRAM_PAIR_LINK || 'https://t.me/+C2HaJVGB1pxjYzg1',
+    telegramPairEnabled: false,
     telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '-1003854943824',
     telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '5951784848',
     // Telegram BotFather token. Prefer TELEGRAM_BOT_TOKEN in .env; the fallback lets you paste it here if needed.
     telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || 'PASTE_YOUR_BOTFATHER_TOKEN_HERE',
     qasimApiKey: process.env.QASIM_API_KEY || 'qasim-dev',
     yoinkuApiKey: process.env.YOINKU_API_KEY || '',
-    // Local WhatsApp startup pairing is disabled by default; Telegram /pair is the pairing entry point.
-    enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'false').toLowerCase() === 'true',
     updateZipUrl: process.env.UPDATE_URL || 'https://example.com/Rafsan-X.zip',
     ytChannel: process.env.YT_CHANNEL || 'xafsan',
     // Session
