@@ -531,7 +531,9 @@ async function main() {
     await commandHandler.loadCommands();
     // Restore independently paired WhatsApp sessions after plugins are loaded.
     startAllCloneSessions().catch((e) => printLog('warning', `Paired-session restore failed: ${e.message}`));
-    startTelegramPairBot().catch((e) => printLog('warning', `Telegram pair bot failed to start: ${e.message}`));
+    if (config.telegramPairEnabled) {
+        startTelegramPairBot().catch((e) => printLog('warning', `Telegram pair bot failed to start: ${e.message}`));
+    }
     printLog('info', 'Starting Rafsan-X BOT...');
     await initializeSession();
     await delay(3000);
