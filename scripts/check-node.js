@@ -3,7 +3,7 @@
 const major = Number(process.versions.node.split('.')[0]);
 if (!Number.isFinite(major) || major < 22 || major >= 26) {
   console.error(`\\n❌ Unsupported Node.js ${process.versions.node}.`);
-  console.error('Rafsan-XUltra requires Node.js 22 or 24 (recommended: 24).');
+  console.error('Rafsan-XUltra supports Node.js 22 through 25 (recommended: 24).');
   console.error('In Katabump, change the server runtime / Node version to 24,');
   console.error('then remove node_modules and run npm install again.\\n');
   process.exit(1);
