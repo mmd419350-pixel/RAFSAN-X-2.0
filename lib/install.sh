@@ -53,7 +53,7 @@ if [ ! -f .env ]; then
   echo "# DB_URL=" >> .env
   echo ""
   echo "⚠️  Please edit /root/RAFSAN-X-2.0/.env with your settings"
-  echo "   nano /root/Rafsan-X/.env"
+  echo "   nano /root/RAFSAN-X-2.0/.env"
 fi
 
 # PM2 setup
@@ -67,8 +67,8 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo "✅ Installation complete!"
 echo ""
 echo "Next steps:"
-echo "  1. Edit your config: nano /root/Rafsan-X/.env"
-echo "  2. Start the bot:    cd /root/Rafsan-X && pm2 start index.js --name rafsan-x-2-0"
+echo "  1. Edit your config: nano /root/RAFSAN-X-2.0/.env"
+echo "  2. Start the bot:    cd /root/RAFSAN-X-2.0 && pm2 start index.js --name rafsan-x-2-0"
 echo "  3. View logs:        pm2 logs rafsan-x-2-0"
 echo "  4. Auto-start:       pm2 startup && pm2 save"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
