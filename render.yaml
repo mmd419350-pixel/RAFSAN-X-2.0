@@ -1,19 +1,19 @@
 services:
   - type: web
-    name: mega-md
+    name: rafsan-x-2-0
     runtime: docker
     dockerfilePath: lib/Dockerfile
     envVars:
       - key: SESSION_ID
         value: ""
       - key: OWNER_NUMBER
-        value: "01757312387"
+        value: ""
       - key: BOT_NAME
-        value: "MEGA-MD"
+        value: "RAFSAN-X-2.0"
       - key: COMMAND_MODE
         value: "public"
       - key: TIMEZONE
-        value: "Asia/Karachi"
+        value: "Asia/Dhaka"
       - key: MONGO_URL
         value: ""
       - key: POSTGRES_URL
