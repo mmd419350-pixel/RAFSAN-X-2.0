@@ -6,8 +6,8 @@ const PLUGINS_DIR = path.join(process.cwd(), 'plugins');
 
 describe('Plugin Loading', () => {
     let pluginFiles = [];
-    const loadedPlugins = [] = [];
-    const errors = [] = [];
+    const loadedPlugins = [];
+    const errors = [];
 
     beforeAll(async () => {
         pluginFiles = fs.readdirSync(PLUGINS_DIR).filter(f => f.endsWith('.js'));
