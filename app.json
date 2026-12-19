@@ -10,7 +10,7 @@
   "stack": "container",
   "env": {
     "SESSION_ID": {
-      "description": "Your session ID (get it by running the bot locally first)",
+      "description": "MEGA session ID: GlobalTechInfo/MEGA-MD_gistid (or leave empty for direct pairing)",
       "required": false,
       "value": ""
     },
