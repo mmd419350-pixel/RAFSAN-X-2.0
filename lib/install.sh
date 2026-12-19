@@ -16,10 +16,14 @@ echo "📦 Installing system dependencies..."
 apt-get update -qq
 apt-get install -y curl git ffmpeg libvips-dev build-essential libwebp-dev
 
-# Install Node.js 20
-if ! command -v node &> /dev/null || [ "$(node -v | cut -d'.' -f1 | tr -d 'v')" -lt 20 ]; then
-  echo "📦 Installing Node.js 20..."
-  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+# Install the project's pinned Node.js 24 runtime.
+NODE_MAJOR=0
+if command -v node &> /dev/null; then
+  NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]" 2>/dev/null || echo 0)"
+fi
+if [ "$NODE_MAJOR" -ne 24 ]; then
+  echo "📦 Installing Node.js 24..."
+  curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
   apt-get install -y nodejs
 fi
 
@@ -27,8 +31,8 @@ echo "✅ Node.js $(node -v) installed"
 
 # Clone repo
 echo "📥 Cloning Rafsan-X..."
-git clone https://github.com/Rafsan-Xtech2/Rafsan-X /root/Rafsan-X
-cd /root/Rafsan-X
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git /root/RAFSAN-X-2.0
+cd /root/RAFSAN-X-2.0
 
 # Install npm packages
 echo "📦 Installing npm packages..."
@@ -48,7 +52,7 @@ if [ ! -f .env ]; then
   echo "# MYSQL_URL=" >> .env
   echo "# DB_URL=" >> .env
   echo ""
-  echo "⚠️  Please edit /root/Rafsan-X/.env with your settings"
+  echo "⚠️  Please edit /root/RAFSAN-X-2.0/.env with your settings"
   echo "   nano /root/Rafsan-X/.env"
 fi
 
@@ -64,7 +68,7 @@ echo "✅ Installation complete!"
 echo ""
 echo "Next steps:"
 echo "  1. Edit your config: nano /root/Rafsan-X/.env"
-echo "  2. Start the bot:    cd /root/Rafsan-X && pm2 start index.js --name rafsan-x"
-echo "  3. View logs:        pm2 logs rafsan-x"
+echo "  2. Start the bot:    cd /root/Rafsan-X && pm2 start index.js --name rafsan-x-2-0"
+echo "  3. View logs:        pm2 logs rafsan-x-2-0"
 echo "  4. Auto-start:       pm2 startup && pm2 save"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
