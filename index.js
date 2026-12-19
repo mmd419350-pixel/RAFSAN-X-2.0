@@ -42,7 +42,7 @@ setInterval(() => {
         process.exit(1);
     }
 }, 30000);
-const phoneNumber = config.pairingNumber || config.ownerNumber || "";
+const phoneNumber = String(config.pairingNumber || config.ownerNumber || '').replace(/[^0-9]/g, '');
 let cachedBaileysVersion = null;
 // Auto-create data directory and default files on startup
 const DATA_DEFAULTS = {
@@ -88,7 +88,7 @@ const pairingCode = config.enableLocalPairing && !process.argv.includes("--qr-co
 const useMobile = process.argv.includes("--mobile");
 let rl = null;
 let rlClosed = false;
-if (process.stdin.isTTY && !config.pairingNumber) {
+if (process.stdin.isTTY && !/^\\d{10,15}$/.test(phoneNumber)) {
     rl = readline.createInterface({
         input: process.stdin,
         output: process.stdout
@@ -169,7 +169,7 @@ async function initializeSession() {
     if (hasValidSession())
         return true;
     try {
-        await SaveCreds(txt);
+        await SaveCreds(txt, config.sessionUrl);
         await delay(2000);
         if (hasValidSession()) {
             printLog('success', 'Session file verified and valid');
@@ -359,28 +359,12 @@ async function startQasimDev() {
         if (pairingCode && !isRegistered) {
             if (useMobile)
                 throw new Error('Cannot use pairing code with mobile api');
-            let phoneNumberInput;
-            if (config.pairingNumber) {
-                phoneNumberInput = config.pairingNumber;
+            let phoneNumberInput = phoneNumber;
+            if (!/^\\d{10,15}$/.test(phoneNumberInput) && rl && !rlClosed) {
+                phoneNumberInput = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number 😍\\nFormat: 8801XXXXXXXXX (country code, without + or spaces) : `)));
             }
-            else if (process.env.PAIRING_NUMBER) {
-                phoneNumberInput = process.env.PAIRING_NUMBER;
-            }
-            else if (rl && !rlClosed) {
-                phoneNumberInput = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number 😍\nFormat: 234001234567 (without + or spaces) : `)));
-            }
-            else {
-                phoneNumberInput = phoneNumber;
-                printLog('info', `Using default phone number: ${phoneNumberInput}`);
-            }
-            phoneNumberInput = phoneNumberInput.replace(/[^0-9]/g, '');
-            const pn = PhoneNumber(`+${ phoneNumberInput}`);
-            if (!pn.valid) {
-                printLog('error', 'Invalid phone number format');
-                if (rl && !rlClosed)
-                    rl.close();
-                process.exit(1);
-            }
+            phoneNumberInput = String(phoneNumberInput || '').replace(/[^0-9]/g, '');
+            const pn = phoneNumberInput ? PhoneNumber(`+${phoneNumberInput}`) : null;
             const doPairing = async (num, attempt = 1) => {
                 try {
                     let code = await QasimDev.requestPairingCode(num);
@@ -402,7 +386,17 @@ async function startQasimDev() {
                     }
                 }
             };
-            setTimeout(() => doPairing(phoneNumberInput), 600);
+            if (pn?.valid) {
+                setTimeout(() => doPairing(phoneNumberInput).catch((error) => {
+                    printLog('error', `Pairing failed: ${error.message}`);
+                }), 600);
+            } else {
+                printLog('error', 'No valid pairing number configured. Set PAIRING_NUMBER (or OWNER_NUMBER) with country code, digits only. The server will stay online; add the number and restart to pair WhatsApp.');
+                if (rl && !rlClosed) {
+                    rl.close();
+                    rl = null;
+                }
+            }
         }
         else if (isRegistered) {
             if (rl && !rlClosed) {
@@ -534,7 +528,7 @@ async function main() {
     if (config.enableTelegramPairing) {
         startTelegramPairBot().catch((e) => printLog('warning', `Telegram pair bot failed to start: ${e.message}`));
     } else {
-        printLog('info', 'Telegram pairing is disabled. Direct console number pairing is enabled.');
+        printLog('info', config.enableLocalPairing ? 'Telegram pairing is disabled. Direct WhatsApp pairing is enabled.' : 'Telegram and direct WhatsApp pairing are disabled.');
     }
     printLog('info', 'Starting Rafsan-X BOT...');
     await initializeSession();
