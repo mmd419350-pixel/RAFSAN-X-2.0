@@ -6,7 +6,7 @@
     "baileys",
     "Rafsan-X"
   ],
-  "repository": "https://github.com/example/Rafsan-X",
+  "repository": "https://github.com/mmd419350-pixel/RAFSAN-X-2.0",
   "stack": "container",
   "env": {
     "SESSION_ID": {
@@ -32,7 +32,7 @@
     "SUDO_NUMBERS": {
       "description": "Sudo users' WhatsApp numbers, comma-separated, country code, no + sign",
       "required": false,
-      "value": "8801787638926"
+      "value": ""
     },
     "MONGO_URL": {
       "description": "MongoDB URL for persistent storage (recommended for Heroku)",
@@ -52,12 +52,12 @@
     "BOT_NAME": {
       "description": "Your bot name",
       "required": false,
-      "value": "Rafsan-X"
+      "value": "RAFSAN-X-2.0"
     },
     "BOT_OWNER": {
       "description": "Owner display name",
       "required": false,
-      "value": "GlobalTech"
+      "value": "Rafsan X"
     },
     "PREFIXES": {
       "description": "Command prefixes separated by comma (e.g. .,!,/)",
