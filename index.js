@@ -159,7 +159,8 @@ function hasValidSession() {
 async function initializeSession() {
     ensureSessionDirectory();
     const txt = config.sessionId;
-    if (!txt) {
+    const sessionUrl = config.sessionUrl;
+    if (!txt && !sessionUrl) {
         if (hasValidSession()) {
             printLog('success', 'Existing session found. Using saved credentials');
             return true;
