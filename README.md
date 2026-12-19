@@ -503,8 +503,10 @@ DB_URL=./data/baileys.db
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `SESSION_ID` | ✅ *one of* | — | From mega-pairing.onrender.com |
-| `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Phone number for terminal pairing; set privately if using pairing |\n| `UPDATE_URL` | ❌ | *(empty)* | Trusted HTTPS ZIP URL used by `.update` when Git is unavailable |
+| `SESSION_ID` | ❌ | *(empty)* | GitHub Gist reference in `owner/repository_gistid` format |
+| `SESSION_URL` | ❌ | *(empty)* | HTTPS URL returning raw WhatsApp `creds.json` |
+| `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Direct WhatsApp pairing number, country code and digits only |
+| `UPDATE_URL` | ❌ | *(empty)* | Trusted HTTPS ZIP URL used by `.update` when Git is unavailable |
 | `OWNER_NUMBER` | ❌ | *(empty)* | Owner WhatsApp number, country code included, no `+`; set privately in hosting Variables |
 | `BOT_NAME` | ❌ | `RAFSAN-X-2.0` | Bot display name |
 | `BOT_OWNER` | ❌ | `Rafsan Talukder` | Owner display name |
