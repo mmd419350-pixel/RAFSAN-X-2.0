@@ -7,6 +7,7 @@ const PLUGINS_DIR = path.join(process.cwd(), 'plugins');
 describe('Plugin Loading', () => {
     let pluginFiles = [];
     const loadedPlugins = [];
+    const utilityModules = [];
     const errors = [];
 
     beforeAll(async () => {
@@ -14,7 +15,8 @@ describe('Plugin Loading', () => {
         for (const file of pluginFiles) {
             try {
                 const mod = await import(path.join(PLUGINS_DIR, file));
-                loadedPlugins.push({ file, mod: mod.default || mod });
+                if (mod.default) loadedPlugins.push({ file, mod: mod.default });
+                else utilityModules.push(file);
             } catch (e) {
                 errors.push({ file, error: e.message });
             }
@@ -29,9 +31,8 @@ describe('Plugin Loading', () => {
         expect(errors).toEqual([]);
     });
 
-    it('every plugin has a default export', () => {
-        const missing = loadedPlugins.filter(p => !p.mod);
-        expect(missing.map(p => p.file)).toEqual([]);
+    it('non-command utility modules are explicitly identified', () => {
+        expect(utilityModules).toEqual(['botgroup.js']);
     });
 
     it('every plugin has a command field', () => {
