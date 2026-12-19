@@ -2,9 +2,9 @@
  *                                                                           *
  *                     Developed By Rafsan-X                                *
  *                                                                           *
- *  🌐  GitHub   : https://github.com/Rafsan-Xtech2                         *
+ *  🌐  GitHub   : https://github.com/mmd419350-pixel/RAFSAN-X-2.0                         *
  *  ▶️  YouTube  : https://youtube.com/@Rafsan-Xtech                       *
- *  💬  WhatsApp : https://whatsapp.com/channel/0029VbBvGgyFsn0alyIDjw0z     *
+ *  💬  WhatsApp : https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36     *
  *                                                                           *
  *    © 2026 Rafsan-Xtech2. All rights reserved.                            *
  *                                                                           *
