@@ -28,11 +28,11 @@ const config = {
     telegramSupportLink: process.env.TELEGRAM_SUPPORT_LINK || 'https://t.me/rafsanXath',
     // Keep the Telegram pairing group separate from the Telegram support channel.
     enableTelegramPairing: String(process.env.ENABLE_TELEGRAM_PAIRING || 'false').toLowerCase() === 'true',
-    telegramPairLink: process.env.TELEGRAM_PAIR_LINK || 'https://t.me/+C2HaJVGB1pxjYzg1',
-    telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '-1003854943824',
-    telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '5951784848',
+    telegramPairLink: process.env.TELEGRAM_PAIR_LINK || '',
+    telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '',
+    telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '',
     telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || 'PASTE_YOUR_BOTFATHER_TOKEN_HERE',
-    qasimApiKey: process.env.QASIM_API_KEY || 'qasim-dev',
+    qasimApiKey: process.env.QASIM_API_KEY || '',
     yoinkuApiKey: process.env.YOINKU_API_KEY || '',
     enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'true').toLowerCase() === 'true',
     updateZipUrl: process.env.UPDATE_URL || '',
@@ -45,7 +45,7 @@ const config = {
     tempCleanupInterval: Number(process.env.CLEANUP_INTERVAL) || 1 * 60 * 60 * 1000,
     storeWriteInterval: Number(process.env.STORE_WRITE_INTERVAL) || 10000,
     // API Keys
-    giphyApiKey: process.env.GIPHY_API_KEY || 'qnl7ssQChTdPjsKta2Ax2LMaGXz303tq',
+    giphyApiKey: process.env.GIPHY_API_KEY || '',
     removeBgKey: process.env.REMOVEBG_KEY || '',
     warnCount: 3,
     APIs: {
@@ -62,12 +62,12 @@ const config = {
         fgmods: 'https://api-fgmods.ddns.net'
     },
     APIKeys: {
-        'https://api.xteam.xyz': 'd90a9e986e18778b',
-        'https://api.lolhuman.xyz': '85faf717d0545d14074659ad',
+        'https://api.xteam.xyz': process.env.XTEAM_KEY || '',
+        'https://api.lolhuman.xyz': process.env.LOLHUMAN_KEY || '',
         'https://api.neoxr.my.id': process.env.NEOXR_KEY || 'yourkey',
-        'https://violetics.pw': 'beta',
+        'https://violetics.pw': process.env.VIOLETICS_KEY || '',
         'https://zenzapis.xyz': process.env.ZENZAPIS_KEY || 'yourkey',
-        'https://api-fgmods.ddns.net': 'fg-dylux'
+        'https://api-fgmods.ddns.net': process.env.FGMODS_KEY || ''
     },
     mediaApis: {
         youtubeAudio: process.env.YOUTUBE_AUDIO_API || 'https://api.neosoft.best/api/downloader/youtube',
