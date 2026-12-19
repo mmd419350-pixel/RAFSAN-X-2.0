@@ -331,7 +331,7 @@ heroku create your-bot-name
 heroku stack:set container
 
 heroku config:set SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id
-heroku config:set OWNER_NUMBER=234001234567
+heroku config:set OWNER_NUMBER=000000000000
 heroku config:set MONGO_URL=your_mongodb_url   # Recommended
 
 git push heroku main
@@ -414,7 +414,7 @@ fly auth login
 
 fly launch --no-deploy
 fly secrets set SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id
-fly secrets set OWNER_NUMBER=234001234567
+fly secrets set OWNER_NUMBER=000000000000
 fly deploy
 
 fly logs   # View logs
@@ -437,7 +437,7 @@ docker build -t Rafsan-X .
 # Run
 docker run -d \
   -e SESSION_ID=Rafsan-Xtech2/Rafsan-X_your_gist_id \
-  -e OWNER_NUMBER=234001234567 \
+  -e OWNER_NUMBER=000000000000 \
   -p 5000:5000 \
   --name Rafsan-X \
   Rafsan-X
