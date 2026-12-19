@@ -9,7 +9,7 @@
 <br/>
 
 [![Version](https://img.shields.io/badge/Version-7.1.0-blue?style=for-the-badge&logo=github)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0)
-[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![WhatsApp](https://img.shields.io/badge/Baileys-7.x-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
 [![Stars](https://img.shields.io/github/stars/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=starship&color=gold)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/stargazers)
 [![Forks](https://img.shields.io/github/forks/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=git&color=orange)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/network/members)
@@ -97,7 +97,7 @@
 
 | Requirement | Version | Notes |
 |---|---|---|
-| ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white) | **22.x or higher** | Required |
+| ![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white) | **24.x (recommended and pinned)** | Required |
 | ![npm](https://img.shields.io/badge/npm-8%2B-CB3837?logo=npm&logoColor=white) | 8.x or higher | Included with Node.js |
 | ![Git](https://img.shields.io/badge/Git-latest-F05032?logo=git&logoColor=white) | Any recent | For cloning |
 | ![ffmpeg](https://img.shields.io/badge/ffmpeg-latest-007808?logo=ffmpeg&logoColor=white) | Latest | Media processing |
@@ -182,8 +182,8 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-
 
 ```bash
 # After install:
-nano /root/Rafsan-X/.env
-cd /root/Rafsan-X && pm2 start dist/index.js --name Rafsan-X
+nano /root/RAFSAN-X-2.0/.env
+cd /root/RAFSAN-X-2.0 && pm2 start index.js --name Rafsan-X
 pm2 save && pm2 startup
 ```
 
@@ -242,7 +242,7 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-
 
 **Manual:**
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
@@ -252,7 +252,7 @@ cp sample.env .env && nano .env
 
 # Keep alive with PM2
 npm install -g pm2
-pm2 start dist/index.js --name mega-md
+pm2 start index.js --name rafsan-x-2-0
 pm2 save && pm2 startup
 ```
 
@@ -274,7 +274,7 @@ pm2 save && pm2 startup
 ```bash
 # In WSL Ubuntu terminal
 sudo apt update
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
@@ -453,7 +453,7 @@ docker logs -f Rafsan-X
 > For Pterodactyl-based hosting panels (Fosshost, Skynode, Optiklink etc.):
 > Use brave browser or any adguard to avoid ads from hosting panels
 
-1. Create server with a **Node.js 22+ egg**
+1. Create server with a **Node.js 24 egg**
 2. Set startup command:
    ```
    npm install && npm start
@@ -716,7 +716,7 @@ npm run test:watch      # Watch mode during development
 
 ## 📄 License
 
-[MIT License](LICENSE) · Made with ❤️ by **Rafsan-X** · [Rafsan-Xtech2](https://github.com/Rafsan-Xtech2)
+[MIT License](LICENSE) · Made with ❤️ by **Rafsan-X** · [mmd419350-pixel](https://github.com/mmd419350-pixel)
 
 <div align="center">
 
