@@ -24,7 +24,7 @@ fi
 if [ "$NODE_MAJOR" -ne 24 ]; then
   echo "📦 Installing Node.js 24..."
   curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
-  apt-get install -y nodejs
+  apt-get install -y --allow-downgrades nodejs
 fi
 
 echo "✅ Node.js $(node -v) installed"
