@@ -6,6 +6,10 @@ services:
     envVars:
       - key: SESSION_ID
         value: ""
+      - key: SESSION_URL
+        value: ""
+      - key: PAIRING_NUMBER
+        value: ""
       - key: OWNER_NUMBER
         value: ""
       - key: BOT_NAME
