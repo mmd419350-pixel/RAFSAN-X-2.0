@@ -123,17 +123,17 @@ npm start
 
 ---
 ─────────────────────────────────────────────────
-OWNER_NUMBER=234000000000        # No + sign
+OWNER_NUMBER=                    # Set privately; no + sign
 
 # ── BOT IDENTITY ─────────────────────────────────────────────
-BOT_NAME=Rafsan-X-PRO
-BOT_OWNER=Rafsan-Xtech2 
+BOT_NAME=RAFSAN-X-2.0
+BOT_OWNER=Rafsan Talukder
 PACKNAME=Rafsan-X
 
 # ── BEHAVIOUR ────────────────────────────────────────────────
 PREFIXES=.,!,/                   # Comma-separated
 COMMAND_MODE=public              # public or private
-TIMEZONE=Africa/Lagos
+TIMEZONE=Asia/Dhaka
 
 # ── OPTIONAL API KEYS ────────────────────────────────────────
 REMOVEBG_KEY=                    # https://remove.bg/api
@@ -504,14 +504,14 @@ DB_URL=./data/baileys.db
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `SESSION_ID` | ✅ *one of* | — | From mega-pairing.onrender.com |
-| `PAIRING_NUMBER` | ✅ *one of* | — | Phone number for terminal pairing |
-| `OWNER_NUMBER` | ✅ | `923051391007` | Your number, no `+` |
-| `BOT_NAME` | ❌ | `MEGA-MD` | Bot display name |
-| `BOT_OWNER` | ❌ | `Qasim Ali` | Owner display name |
-| `PACKNAME` | ❌ | `MEGA-MD` | Sticker pack name |
+| `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Phone number for terminal pairing; set privately if using pairing |
+| `OWNER_NUMBER` | ❌ | *(empty)* | Your WhatsApp number, country code included, no `+`; set privately in hosting Variables |
+| `BOT_NAME` | ❌ | `RAFSAN-X-2.0` | Bot display name |
+| `BOT_OWNER` | ❌ | `Rafsan Talukder` | Owner display name |
+| `PACKNAME` | ❌ | `RAFSAN-X-2.0` | Sticker pack name |
 | `PREFIXES` | ❌ | `.,!,/,#` | Comma-separated prefixes |
 | `COMMAND_MODE` | ❌ | `public` | `public` or `private` |
-| `TIMEZONE` | ❌ | `Asia/Karachi` | Your timezone |
+| `TIMEZONE` | ❌ | `Asia/Dhaka` | Your timezone |
 | `PORT` | ❌ | `5000` | HTTP server port |
 | `MAX_STORE_MESSAGES` | ❌ | `20` | Messages stored per chat |
 | `REMOVEBG_KEY` | ❌ | — | [remove.bg](https://remove.bg) API key |
@@ -700,7 +700,7 @@ npm run test:watch      # Watch mode during development
 
 
 ## Sudo configuration
-Set `SUDO_NUMBERS` to comma-separated WhatsApp numbers (country code, no `+`). The bundled default includes `8801787638926` as the configured sudo user.
+Set `SUDO_NUMBERS` to comma-separated WhatsApp numbers (country code, no `+`) in your hosting panel's private environment variables. No personal number is stored in the public repository.
 
 
 ### New Owner / Group Commands
