@@ -60,10 +60,10 @@ describe('CommandHandler', () => {
 
     it('toggleCommand disables and re-enables', () => {
         handler.registerCommand({ command: 'mute', aliases: [], category: 'admin', description: 'test', async handler() {} });
-        handler.toggleCommand('mute');
-        expect(handler.disabledCommands.has('mute')).toBe(true);
-        handler.toggleCommand('mute');
-        expect(handler.disabledCommands.has('mute')).toBe(false);
+        expect(handler.toggleCommand('mute')).toBe('disabled');
+        expect(handler.disabledCommands.has('main::mute')).toBe(true);
+        expect(handler.toggleCommand('mute')).toBe('enabled');
+        expect(handler.disabledCommands.has('main::mute')).toBe(false);
     });
 
     it('getCommandsByCategory returns correct commands', () => {
