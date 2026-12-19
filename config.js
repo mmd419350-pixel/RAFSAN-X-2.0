@@ -27,7 +27,8 @@ const config = {
     whatsappSupportLink: process.env.WHATSAPP_SUPPORT_LINK || 'https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36',
     telegramSupportLink: process.env.TELEGRAM_SUPPORT_LINK || 'https://t.me/rafsanXath',
     // Keep the Telegram pairing group separate from the Telegram support channel.
-    enableTelegramPairing: String(process.env.ENABLE_TELEGRAM_PAIRING || 'false').toLowerCase() === 'true',
+    // Telegram pairing is intentionally disabled; WhatsApp direct pairing remains enabled.
+    enableTelegramPairing: false,
     telegramPairLink: process.env.TELEGRAM_PAIR_LINK || '',
     telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '',
     telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '',
@@ -39,6 +40,8 @@ const config = {
     ytChannel: process.env.YT_CHANNEL || 'xafsan',
     sessionId: String(process.env.SESSION_ID || '').trim(),
     sessionUrl: String(process.env.SESSION_URL || '').trim(),
+    // WhatsApp link-device number: prefer PAIRING_NUMBER, then OWNER_NUMBER.
+    pairNumber: String(process.env.PAIRING_NUMBER || ownerNumber).replace(/[^0-9]/g, ''),
     pairingNumber: String(process.env.PAIRING_NUMBER || ownerNumber).replace(/[^0-9]/g, ''),
     // Performance
     port: Number(process.env.PORT) || 5000,
