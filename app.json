@@ -11,13 +11,23 @@
   "env": {
     "SESSION_ID": {
       "description": "Your session ID (get it by running the bot locally first)",
-      "required": true,
+      "required": false,
       "value": ""
     },
     "OWNER_NUMBER": {
-      "description": "Your WhatsApp number with country code (e.g. 243001234567)",
-      "required": true,
-      "value": "234000000000"
+      "description": "Your WhatsApp number with country code, digits only",
+      "required": false,
+      "value": ""
+    },
+    "SESSION_URL": {
+      "description": "Optional HTTPS URL that returns raw WhatsApp creds.json",
+      "required": false,
+      "value": ""
+    },
+    "PAIRING_NUMBER": {
+      "description": "Optional WhatsApp number for direct pairing, country code and digits only",
+      "required": false,
+      "value": ""
     },
     "SUDO_NUMBERS": {
       "description": "Sudo users' WhatsApp numbers, comma-separated, country code, no + sign",
@@ -67,7 +77,7 @@
     "TIMEZONE": {
       "description": "Your timezone (e.g. Africa/Lagos, America/New_York)",
       "required": false,
-      "value": "Africa/Laogs"
+      "value": "Asia/Dhaka"
     },
     "REMOVEBG_KEY": {
       "description": "Remove.bg API key for background removal",
