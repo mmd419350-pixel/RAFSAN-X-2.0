@@ -8,40 +8,48 @@ export default {
     cooldown: 1000,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
-        const sessionNumber = String(sock?.sessionKey || sock?.user?.id || '').replace(/[^0-9]/g, '') || 'Unknown';
-        const botName = context?.config?.botName || 'Rafsan-XUltra';
-        const now = new Date().toLocaleString('en-US', {
-            timeZone: 'Asia/Dhaka',
+        const config = context?.config || {};
+        const botName = config.botName || 'RAFSAN-X-2.0';
+        const ownerName = config.botOwner || 'Rafsan Talukder';
+        const ownerNumber = String(config.ownerNumber || '').replace(/[^0-9]/g, '');
+        const contact = ownerNumber ? '+' + ownerNumber : 'Not configured';
+        const timeZone = config.timeZone || 'Asia/Dhaka';
+        const now = new Date().toLocaleString('en-BD', {
+            timeZone,
             year: 'numeric', month: '2-digit', day: '2-digit',
             hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
         });
+        const prefix = config.prefix || '.';
+        const mode = String(config.commandMode || 'public').toUpperCase();
+        const whatsappSupport = config.whatsappSupportLink || config.channelLink || '';
+        const telegramSupport = config.telegramSupportLink || '';
+        const telegramPair = config.telegramPairLink || '';
+        const links = [
+            whatsappSupport ? '💬 *WhatsApp Support:* ' + whatsappSupport : '',
+            telegramSupport ? '✈️ *Telegram Support:* ' + telegramSupport : '',
+            telegramPair ? '🔐 *Telegram Pair Group:* ' + telegramPair : ''
+        ].filter(Boolean).join('\n');
         const text = `╭──❍「 *BOT ACTIVATED* 」❍
 ├• 📅 ${now}
+├• 🌏 Timezone: Bangladesh (Asia/Dhaka)
 ├• ✅ Status: ONLINE & READY
-├• 💻 Version: 7.1.0
-├• 👤 Owner: Rafsan-XUltra
-├• 📞 Contact: ${sessionNumber}
-├• 🌐 Prefix: .
-├• 💻 Mode: PUBLIC 🌐
-├• 💡 226+ Commands
+├• 💻 Version: ${config.version || '7.1.0'}
+├• 🤖 Bot: ${botName}
+├• 👤 Owner: ${ownerName}
+├• 📞 Contact: ${contact}
+├• 🌐 Prefix: ${prefix}
+├• 💻 Mode: ${mode}
 ╰─┬─★─☆─♪♪─❍
 ╭─┴❍「 *QUICK START* 」❍
-◈ • .menu - All commands
-◈ • .help - Bot guide
-◈ • .owner - Contact owner
-◈ • .settings - Settings
-◈ • .ping - Check speed
-◈ • .update - Update bot
+◈ • ${prefix}menu - All commands
+◈ • ${prefix}help - Bot guide
+◈ • ${prefix}owner - Contact owner
+◈ • ${prefix}settings - Settings
+◈ • ${prefix}ping - Check speed
 ╰─┬─★─☆─♪♪─❍
-╭─┴❍「 *CONNECT* 」❍
-◈ • 🔐 Telegram Pair Group
-◈ • 📞 Owner: +8801787638926
-╰───★─☆─♪♪─❍
+${links}
 
-🔐 *Telegram Pair:* https://t.me/+PGq0pf-gsVtkZGZl
-🔗 *Example:* https://example.com
-
-🤖 ${botName} • Private Session Ready`;
+🤖 ${botName} • Ready`;
         await sock.sendMessage(chatId, { text }, { quoted: message });
     }
 };
