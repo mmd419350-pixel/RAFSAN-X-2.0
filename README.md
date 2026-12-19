@@ -503,7 +503,7 @@ DB_URL=./data/baileys.db
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `SESSION_ID` | ❌ | *(empty)* | GitHub Gist reference in `owner/repository_gistid` format |
+| `SESSION_ID` | ❌ | *(empty)* | MEGA session ID `GlobalTechInfo/MEGA-MD_gistid` (Gist hosted under `stormfiber`) |
 | `SESSION_URL` | ❌ | *(empty)* | HTTPS URL returning raw WhatsApp `creds.json` |
 | `PAIRING_NUMBER` | ❌ | `OWNER_NUMBER` | Direct WhatsApp pairing number, country code and digits only |
 | `UPDATE_URL` | ❌ | *(empty)* | Trusted HTTPS ZIP URL used by `.update` when Git is unavailable |
