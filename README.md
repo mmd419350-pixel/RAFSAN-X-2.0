@@ -123,17 +123,17 @@ npm start
 
 ---
 ─────────────────────────────────────────────────
-OWNER_NUMBER=234000000000        # No + sign
+OWNER_NUMBER=000000000000        # No + sign
 
 # ── BOT IDENTITY ─────────────────────────────────────────────
-BOT_NAME=Rafsan-X-PRO
-BOT_OWNER=Rafsan-Xtech2 
+BOT_NAME=Rafsan Talukder
+BOT_OWNER=Rafsan Talukder
 PACKNAME=Rafsan-X
 
 # ── BEHAVIOUR ────────────────────────────────────────────────
 PREFIXES=.,!,/                   # Comma-separated
 COMMAND_MODE=public              # public or private
-TIMEZONE=Africa/Lagos
+TIMEZONE=Asia/Dhaka
 
 # ── OPTIONAL API KEYS ────────────────────────────────────────
 REMOVEBG_KEY=                    # https://remove.bg/api
@@ -299,7 +299,7 @@ npm start
    | Key | Value |
    |---|---|
    | `SESSION_ID` | `Rafsan-Xtech2/Rafsan-X_your_gist_id` |
-   | `OWNER_NUMBER` | `234001234567` |
+   | `OWNER_NUMBER` | `000000000000` |
 
 4. Click **Run**
 
@@ -377,7 +377,7 @@ heroku logs --tail
    | Key | Value |
    |---|---|
    | `SESSION_ID` | `Rafsan-Xtech2/Rafsan-X_your_gist_id` |
-   | `OWNER_NUMBER` | `234001234567` |
+   | `OWNER_NUMBER` | `000000000000` |
 
 5. Railway auto-builds via `Dockerfile` and deploys
 
@@ -505,13 +505,13 @@ DB_URL=./data/baileys.db
 |---|---|---|---|
 | `SESSION_ID` | ✅ *one of* | — | From mega-pairing.onrender.com |
 | `PAIRING_NUMBER` | ✅ *one of* | — | Phone number for terminal pairing |
-| `OWNER_NUMBER` | ✅ | `923051391007` | Your number, no `+` |
-| `BOT_NAME` | ❌ | `MEGA-MD` | Bot display name |
-| `BOT_OWNER` | ❌ | `Qasim Ali` | Owner display name |
-| `PACKNAME` | ❌ | `MEGA-MD` | Sticker pack name |
+| `OWNER_NUMBER` | ✅ | `000000000000` | Your number, no `+` |
+| `BOT_NAME` | ❌ | `Rafsan Talukder` | Bot display name |
+| `BOT_OWNER` | ❌ | `Rafsan Talukder` | Owner display name |
+| `PACKNAME` | ❌ | `Rafsan Talukder` | Sticker pack name |
 | `PREFIXES` | ❌ | `.,!,/,#` | Comma-separated prefixes |
 | `COMMAND_MODE` | ❌ | `public` | `public` or `private` |
-| `TIMEZONE` | ❌ | `Asia/Karachi` | Your timezone |
+| `TIMEZONE` | ❌ | `Asia/Dhaka` | Your timezone |
 | `PORT` | ❌ | `5000` | HTTP server port |
 | `MAX_STORE_MESSAGES` | ❌ | `20` | Messages stored per chat |
 | `REMOVEBG_KEY` | ❌ | — | [remove.bg](https://remove.bg) API key |
@@ -671,9 +671,8 @@ npm run test:watch      # Watch mode during development
 
 <div align="center">
 
-[![Telegram](https://img.shields.io/badge/Telegram-FF0000?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/example)
+[![Telegram](https://img.shields.io/badge/Telegram-FF0000?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/rafsanXath)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36)
-[![GitHub Issues](https://img.shields.io/badge/GitHub_Issues-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rafsan-Xtech2/Rafsan-X/issues)
 
 </div>
 
