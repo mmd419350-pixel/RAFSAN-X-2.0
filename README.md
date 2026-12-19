@@ -98,7 +98,7 @@
 | Requirement | Version | Notes |
 |---|---|---|
 | ![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white) | **24.x (recommended and pinned)** | Required |
-| ![npm](https://img.shields.io/badge/npm-8%2B-CB3837?logo=npm&logoColor=white) | 8.x or higher | Included with Node.js |
+| ![npm](https://img.shields.io/badge/npm-8%2B-CB3837?logo=npm&logoColor=white) | 10.x or higher | Included with Node.js |
 | ![Git](https://img.shields.io/badge/Git-latest-F05032?logo=git&logoColor=white) | Any recent | For cloning |
 | ![ffmpeg](https://img.shields.io/badge/ffmpeg-latest-007808?logo=ffmpeg&logoColor=white) | Latest | Media processing |
 | ![libvips](https://img.shields.io/badge/libvips-latest-blueviolet) | Latest | Image processing |
