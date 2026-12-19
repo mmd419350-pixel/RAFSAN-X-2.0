@@ -42,7 +42,7 @@ setInterval(() => {
         process.exit(1);
     }
 }, 30000);
-const phoneNumber = config.pairingNumber || config.ownerNumber || "8801757312387";
+const phoneNumber = config.pairingNumber || config.ownerNumber || "";
 let cachedBaileysVersion = null;
 // Auto-create data directory and default files on startup
 const DATA_DEFAULTS = {
