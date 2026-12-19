@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=22&pause=1000&color=25D366&center=true&vCenter=true&width=600&lines=Multi-Device+WhatsApp+Bot;250%2B+Commands+%26+Counting;Plugin+Architecture+%7C+Auto-Loading;Deploy+Anywhere+in+Minutes)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=22&pause=1000&color=25D366&center=true&vCenter=true&width=600&lines=Multi-Device+WhatsApp+Bot;350%2B+Commands+%26+Counting;Plugin+Architecture+%7C+Auto-Loading;Deploy+Anywhere+in+Minutes)](https://git.io/typing-svg)
 
 <br/>
 
@@ -16,7 +16,7 @@
 
 <br/>
 
-**250+ Commands · Multi-Platform · Multi-Database · Plugin Architecture**
+**350+ Commands · Multi-Platform · Multi-Database · Plugin Architecture**
 
 <br/>
 
@@ -77,7 +77,7 @@
 | | Feature | Description |
 |---|---|---|
 | 🔌 | **Auto-loading Plugins** | Drop a `.ts` file in `plugins/` — it loads automatically, zero registration |
-| 💬 | **250+ Commands** | Group management, privacy, moderation, fun, AI, media, utilities |
+| 💬 | **350+ Commands** | Group management, privacy, moderation, fun, AI, media, utilities |
 | 🗄️ | **5 Storage Backends** | MongoDB, PostgreSQL, MySQL, SQLite, or JSON files |
 | 🛡️ | **Group Protection** | Anti-spam, bad word filter, link detection, anti-tag abuse |
 | 👑 | **Role System** | Owner, Sudo, Admin, and User permission levels |
