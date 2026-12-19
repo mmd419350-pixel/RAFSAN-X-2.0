@@ -5,41 +5,40 @@ try {
     const saved = JSON.parse(fs.readFileSync('./data/prefix.json', 'utf8'));
     if (Array.isArray(saved.prefixes) && saved.prefixes.length) _prefixes = saved.prefixes;
 } catch {}
+const ownerNumber = String(process.env.OWNER_NUMBER || '').replace(/[^0-9]/g, '');
 const config = {
     // Bot Identity
-    botName: process.env.BOT_NAME || 'Rafsan-XUltra',
-    botOwner: process.env.BOT_OWNER || 'Rafsan-XUltra',
-    ownerNumber: process.env.OWNER_NUMBER || '8801787638926',
-    // Sudo users (comma-separated WhatsApp numbers, country code, no +)
-    sudoNumbers: (process.env.SUDO_NUMBERS || '8801787638926').split(',').map(n => n.replace(/\D/g, '')).filter(Boolean),
-    author: process.env.AUTHOR || 'Rafsan-XUltra',
-    packname: process.env.PACKNAME || 'Rafsan-XUltra',
-    description: process.env.DESCRIPTION || 'High performance multi-device WhatsApp bot',
+    botName: process.env.BOT_NAME || 'RAFSAN-X-2.0',
+    botOwner: process.env.BOT_OWNER || 'Rafsan Talukder',
+    // Keep personal phone numbers in the hosting panel's private environment variables.
+    ownerNumber,
+    sudoNumbers: (process.env.SUDO_NUMBERS || ownerNumber).split(',').map(n => n.replace(/\D/g, '')).filter(Boolean),
+    author: process.env.AUTHOR || 'Rafsan Talukder',
+    packname: process.env.PACKNAME || 'RAFSAN-X-2.0',
+    description: process.env.DESCRIPTION || 'RAFSAN-X-2.0 multi-device WhatsApp bot',
     version: '7.1.0',
     // Bot Config
     prefixes: _prefixes,
     prefix: _prefixes[0],
     commandMode: process.env.COMMAND_MODE || 'public',
     timeZone: process.env.TIMEZONE || 'Asia/Dhaka',
-    // Links
-    channelLink: process.env.CHANNEL_LINK || '',
-    // Telegram pairing is disabled for now; set ENABLE_TELEGRAM_PAIRING=true to re-enable later.
+    // Support links
+    channelLink: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36',
+    whatsappSupportLink: process.env.WHATSAPP_SUPPORT_LINK || 'https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36',
+    telegramSupportLink: process.env.TELEGRAM_SUPPORT_LINK || 'https://t.me/rafsanXath',
+    // Keep the Telegram pairing group separate from the Telegram support channel.
     enableTelegramPairing: String(process.env.ENABLE_TELEGRAM_PAIRING || 'false').toLowerCase() === 'true',
     telegramPairLink: process.env.TELEGRAM_PAIR_LINK || 'https://t.me/+C2HaJVGB1pxjYzg1',
     telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '-1003854943824',
     telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '5951784848',
-    // Telegram BotFather token. Prefer TELEGRAM_BOT_TOKEN in .env; the fallback lets you paste it here if needed.
     telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || 'PASTE_YOUR_BOTFATHER_TOKEN_HERE',
     qasimApiKey: process.env.QASIM_API_KEY || 'qasim-dev',
     yoinkuApiKey: process.env.YOINKU_API_KEY || '',
-    // Direct WhatsApp number pairing in the server console is enabled by default.
-    // Set ENABLE_LOCAL_PAIRING=false to disable it; configure pairingNumber below.
     enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'true').toLowerCase() === 'true',
-    updateZipUrl: process.env.UPDATE_URL || 'https://example.com/Rafsan-X.zip',
+    updateZipUrl: process.env.UPDATE_URL || '',
     ytChannel: process.env.YT_CHANNEL || 'xafsan',
-    // Session
     sessionId: process.env.SESSION_ID || '',
-    pairingNumber: process.env.PAIRING_NUMBER || '',
+    pairingNumber: String(process.env.PAIRING_NUMBER || ownerNumber).replace(/[^0-9]/g, ''),
     // Performance
     port: Number(process.env.PORT) || 5000,
     maxStoreMessages: Number(process.env.MAX_STORE_MESSAGES) || 20,
@@ -48,9 +47,7 @@ const config = {
     // API Keys
     giphyApiKey: process.env.GIPHY_API_KEY || 'qnl7ssQChTdPjsKta2Ax2LMaGXz303tq',
     removeBgKey: process.env.REMOVEBG_KEY || '',
-    // Warn system
     warnCount: 3,
-    // External APIs (merged from the Xafsan-xmd provider + existing Rafsan-XUltra APIs)
     APIs: {
         xteam: 'https://api.xteam.xyz',
         dzx: 'https://api.dhamzxploit.my.id',
@@ -72,8 +69,6 @@ const config = {
         'https://zenzapis.xyz': process.env.ZENZAPIS_KEY || 'yourkey',
         'https://api-fgmods.ddns.net': 'fg-dylux'
     },
-    // Media APIs used by play/song/social download plugins. Keep these in config so
-    // providers can be changed without rewriting command files.
     mediaApis: {
         youtubeAudio: process.env.YOUTUBE_AUDIO_API || 'https://api.neosoft.best/api/downloader/youtube',
         tiktok: process.env.TIKTOK_API || 'https://api.siputzx.my.id/api/d/tiktok',
