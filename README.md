@@ -303,7 +303,7 @@ npm start
 
 4. Click **Run**
 
-`replit.nix` automatically installs: Node.js 22, ffmpeg, imagemagick, libwebp, SQLite, pm2 etc.
+`replit.nix` automatically installs: Node.js 24, ffmpeg, imagemagick, libwebp, SQLite, pm2 etc.
 
 > [!TIP]
 > Free Replit instances sleep after inactivity. Use [UptimeRobot](https://uptimerobot.com) to ping your Replit URL every 5 minutes to keep it alive.
@@ -463,7 +463,7 @@ docker logs -f Rafsan-X
 5. Start the server
 
 > [!IMPORTANT]
-> Ensure the egg uses **Node.js 22 or newer**. If your panel supports Docker, use the included `Dockerfile` instead for best compatibility.
+> Ensure the egg uses **Node.js 24**. If your panel supports Docker, use the included `Dockerfile` instead for best compatibility.
 
 ---
 
