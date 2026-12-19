@@ -34,7 +34,7 @@ async function updateViaGit() {
     const commits = alreadyUpToDate ? '' : await run(`git log --pretty=format:"%h %s (%an)" ${oldRev}..${newRev}`).catch(() => '');
     const files = alreadyUpToDate ? '' : await run(`git diff --name-status ${oldRev} ${newRev}`).catch(() => '');
     await run(`git reset --hard ${newRev}`);
-    await run('git clean -fd');
+            // Preserve untracked files such as local configuration and user data.
     return { oldRev, newRev, alreadyUpToDate, commits, files };
 }
 function downloadFile(url, dest, visited = new Set()) {
