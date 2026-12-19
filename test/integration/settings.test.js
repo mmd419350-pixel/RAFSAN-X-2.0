@@ -25,8 +25,7 @@ describe('Settings Persistence', () => {
             const filePath = path.join(process.cwd(), 'data', `${key}.json`);
             if (fs.existsSync(filePath)) {
                 const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-                expect('global' in raw).toBe(false);
-                expect('enabled' in raw).toBe(true);
+                expect(raw.global?.enabled).toBe(false);
             }
         });
     }
