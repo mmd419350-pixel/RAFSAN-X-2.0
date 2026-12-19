@@ -9,7 +9,7 @@
 <br/>
 
 [![Version](https://img.shields.io/badge/Version-7.1.0-blue?style=for-the-badge&logo=github)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![WhatsApp](https://img.shields.io/badge/Baileys-7.x-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
 [![Stars](https://img.shields.io/github/stars/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=starship&color=gold)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/stargazers)
 [![Forks](https://img.shields.io/github/forks/mmd419350-pixel/RAFSAN-X-2.0?style=for-the-badge&logo=git&color=orange)](https://github.com/mmd419350-pixel/RAFSAN-X-2.0/network/members)
@@ -97,7 +97,7 @@
 
 | Requirement | Version | Notes |
 |---|---|---|
-| ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white) | **20.x or higher** | Required |
+| ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white) | **22.x or higher** | Required |
 | ![npm](https://img.shields.io/badge/npm-8%2B-CB3837?logo=npm&logoColor=white) | 8.x or higher | Included with Node.js |
 | ![Git](https://img.shields.io/badge/Git-latest-F05032?logo=git&logoColor=white) | Any recent | For cloning |
 | ![ffmpeg](https://img.shields.io/badge/ffmpeg-latest-007808?logo=ffmpeg&logoColor=white) | Latest | Media processing |
@@ -113,7 +113,7 @@
 
 ```bash
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
-cd Rafsan-X
+cd RAFSAN-X-2.0
 npm install
 cp sample.env .env
 # Edit .env → add SESSION_ID and OWNER_NUMBER
@@ -159,7 +159,7 @@ DB_URL=                          # SQLite: ./data/baileys.db
 ```bash
 # 1. Clone
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
-cd Rafsan-X
+cd RAFSAN-X-2.0
 
 # 2. Install dependencies
 npm install
@@ -178,7 +178,7 @@ npm start
 sudo bash <(curl -fsSL https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-2.0/main/lib/install.sh)
 ```
 > [!IMPORTANT]
-> This automatically installs Node.js 20, ffmpeg, libvips, libwebp, PM2, clones the repo, builds it, and sets up data files.
+> This automatically installs Node.js 22, ffmpeg, libvips, libwebp, PM2, clones the repo, builds it, and sets up data files.
 
 ```bash
 # After install:
@@ -208,7 +208,7 @@ apt install -y git ffmpeg build-essential libvips-dev webp nodejs npm curl
 
 # Clone and setup
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
-cd Rafsan-X
+cd RAFSAN-X-2.0
 npm install
 cp sample.env .env && nano .env
 npm start
@@ -246,7 +246,7 @@ curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
-cd Rafsan-X
+cd RAFSAN-X-2.0
 npm install
 cp sample.env .env && nano .env
 
@@ -278,7 +278,7 @@ curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs git ffmpeg libvips-dev libwebp-dev build-essential
 
 git clone https://github.com/mmd419350-pixel/RAFSAN-X-2.0.git
-cd Rafsan-X
+cd RAFSAN-X-2.0
 npm install
 cp sample.env .env && nano .env
 npm start
@@ -303,7 +303,7 @@ npm start
 
 4. Click **Run**
 
-`replit.nix` automatically installs: Node.js 20, ffmpeg, imagemagick, libwebp, SQLite, pm2 etc.
+`replit.nix` automatically installs: Node.js 22, ffmpeg, imagemagick, libwebp, SQLite, pm2 etc.
 
 > [!TIP]
 > Free Replit instances sleep after inactivity. Use [UptimeRobot](https://uptimerobot.com) to ping your Replit URL every 5 minutes to keep it alive.
@@ -453,7 +453,7 @@ docker logs -f Rafsan-X
 > For Pterodactyl-based hosting panels (Fosshost, Skynode, Optiklink etc.):
 > Use brave browser or any adguard to avoid ads from hosting panels
 
-1. Create server with a **Node.js 20+ egg**
+1. Create server with a **Node.js 22+ egg**
 2. Set startup command:
    ```
    npm install && npm start
@@ -463,7 +463,7 @@ docker logs -f Rafsan-X
 5. Start the server
 
 > [!IMPORTANT]
-> Ensure the egg uses **Node.js 20 or newer**. If your panel supports Docker, use the included `Dockerfile` instead for best compatibility.
+> Ensure the egg uses **Node.js 22 or newer**. If your panel supports Docker, use the included `Dockerfile` instead for best compatibility.
 
 ---
 
@@ -741,3 +741,19 @@ Set `SUDO_NUMBERS` to comma-separated WhatsApp numbers (country code, no `+`) in
 Owner phone numbers, session IDs, API tokens, and database credentials must stay in private hosting environment variables or an untracked `.env` file. Never publish them in this README, source files, screenshots, or issue reports.
 
 For source-code access control, set the GitHub repository visibility to **Private** in **Settings → General → Change repository visibility** and review collaborator access. A public repository cannot prevent people from copying code already published. The current MIT license also permits reuse under its terms; review and replace it with an appropriate license before relying on private-use restrictions.
+
+
+## 🔐 Public Repository & Safe Configuration
+
+This repository is public so anyone can download or clone it and deploy their own bot. The source files are therefore visible to everyone; GitHub cannot make only `config.js` visible while hiding the other files in a public repository.
+
+To deploy your own instance:
+1. Clone or download this repository.
+2. Copy `sample.env` to `.env`.
+3. Set your own `PAIRING_NUMBER` (country code + number, digits only) or `SESSION_ID`, and set `OWNER_NUMBER`.
+4. Add any optional API credentials in your hosting panel's private environment variables.
+5. Install dependencies with `npm install`, then start with `npm start`.
+
+Do not publish `.env`, session files, WhatsApp credentials, bot tokens, or private API keys. The public `config.js` reads private values from environment variables. Optional Telegram pairing is disabled unless you enable it and supply your own Telegram settings.
+
+**License:** The repository currently uses the MIT License. It permits reuse, modification, and redistribution subject to its notice requirements. If you want stricter limits on copying or rebranding, the license must be changed deliberately; simply hiding or obfuscating files in a public repository cannot enforce that.
