@@ -25,7 +25,7 @@ export default {
 ├• 📞 Contact: ${sessionNumber}
 ├• 🌐 Prefix: .
 ├• 💻 Mode: PUBLIC 🌐
-├• 💡 ${((await import('../lib/commandHandler.js')).default.commands.size)} Commands
+├• 💡 350+ Commands
 ╰─┬─★─☆─♪♪─❍
 ╭─┴❍「 *QUICK START* 」❍
 ◈ • .menu - All commands
@@ -44,6 +44,8 @@ export default {
 📣 *WhatsApp Channel:* ${context?.config?.channelLink || 'Not configured'}
 
 🤖 ${botName} • Private Session Ready`;
-        await sendModeControlPanel(sock, chatId, text);
+        // Keep .bot / bot as the original plain-text response.
+        // Mode controls are sent with the session connection notice instead.
+        await sock.sendMessage(chatId, { text });
     }
 };
