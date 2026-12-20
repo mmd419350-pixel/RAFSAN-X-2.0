@@ -4,71 +4,93 @@ function normalizeJid(value = '') {
     if (!value) return '';
     if (value.includes('@')) return value;
     const digits = value.replace(/\D/g, '');
-    return digits ? `${digits}@s.whatsapp.net` : '';
+    return digits ? digits + '@s.whatsapp.net' : '';
 }
 
 function getTarget(message, args) {
-    const mentioned = message?.message?.extendedTextMessage?.contextInfo?.mentionedJid ||
-        message?.message?.imageMessage?.contextInfo?.mentionedJid ||
-        message?.message?.videoMessage?.contextInfo?.mentionedJid || [];
-    if (mentioned[0]) return mentioned[0];
-
-    const quoted = message?.message?.extendedTextMessage?.contextInfo?.participant;
-    if (quoted) return quoted;
-
-    const candidate = args[0] || '';
-    return normalizeJid(candidate);
+    const context = message?.message?.extendedTextMessage?.contextInfo
+        || message?.message?.imageMessage?.contextInfo
+        || message?.message?.videoMessage?.contextInfo
+        || message?.message?.documentMessage?.contextInfo
+        || {};
+    if (context.mentionedJid?.[0]) return context.mentionedJid[0];
+    if (context.participant) return context.participant;
+    return normalizeJid(args[0] || '');
 }
 
 export default {
-    command: 'report',
-    aliases: ['reportuser', 'complain'],
+    command: 'x',
+    aliases: ['bugreport', 'report', 'reportuser', 'complain'],
     category: 'group',
-    description: 'Send a group member report to the bot owner',
-    usage: '.report @user <reason> (or reply to their message)',
+    description: 'Report inappropriate group content to admins and the bot owner',
+    usage: '.x (reply to a message) | .bugreport (reply to a message)',
     groupOnly: true,
     cooldown: 5000,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
+        const quotedContext = message?.message?.extendedTextMessage?.contextInfo
+            || message?.message?.imageMessage?.contextInfo
+            || message?.message?.videoMessage?.contextInfo
+            || message?.message?.documentMessage?.contextInfo
+            || {};
         const target = getTarget(message, args);
-        const mentioned = message?.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0] ||
-            message?.message?.imageMessage?.contextInfo?.mentionedJid?.[0] ||
-            message?.message?.videoMessage?.contextInfo?.mentionedJid?.[0];
-        const quoted = message?.message?.extendedTextMessage?.contextInfo?.participant;
-        const explicitTarget = !!mentioned || (!quoted && !!args[0] && !!normalizeJid(args[0]));
-        const reason = (explicitTarget ? args.slice(1) : args).join(' ').trim() || 'No reason provided.';
+        const sender = message.key.participant || message.key.remoteJid;
+        const reason = args.join(' ').trim()
+            || 'Potentially inappropriate, adult, abusive, or otherwise harmful group content.';
         if (!target) {
             return sock.sendMessage(chatId, {
-                text: '📋 *REPORT USER*\n\nReply to the member\'s message and use:\n`.report <reason>`\n\nOr:\n`.report @user <reason>`'
+                text: 'X / BUG REPORT\n\nReply directly to the concerning group message and use .x or .bugreport. Group admins and the bot owner will receive the report.'
             }, { quoted: message });
         }
 
-        const sender = message.key.participant || message.key.remoteJid;
-        const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
-        if (!ownerNumber) {
-            return sock.sendMessage(chatId, { text: '❌ Owner number is not configured.' }, { quoted: message });
-        }
-        const ownerJid = `${ownerNumber}@s.whatsapp.net`;
         let groupName = chatId;
-        try { groupName = (await sock.groupMetadata(chatId)).subject || chatId; } catch {}
-
-        const text =
-            `🚨 *GROUP MEMBER REPORT*\n\n` +
-            `👤 *Reported:* @${target.split('@')[0]}\n` +
-            `📝 *Reason:* ${reason}\n` +
-            `👮 *Reported by:* @${String(sender).split('@')[0]}\n` +
-            `👥 *Group:* ${groupName}\n` +
-            `🆔 *Group ID:* ${chatId}\n\n` +
-            `_Please review this report and take appropriate group-level action if needed._`;
-
+        let adminJids = [];
         try {
-            await sock.sendMessage(ownerJid, { text, mentions: [target, sender] });
-            return sock.sendMessage(chatId, {
-                text: `✅ Report sent to the bot owner for review.\n\n👤 @${target.split('@')[0]}`,
-                mentions: [target]
-            }, { quoted: message });
+            const metadata = await sock.groupMetadata(chatId);
+            groupName = metadata.subject || chatId;
+            adminJids = (metadata.participants || [])
+                .filter(participant => participant.admin === 'admin' || participant.admin === 'superadmin')
+                .map(participant => participant.id)
+                .filter(Boolean);
         } catch (error) {
-            return sock.sendMessage(chatId, { text: `❌ Could not send the report: ${error.message}` }, { quoted: message });
+            console.warn('[X-REPORT] Could not load group admins:', error?.message || error);
         }
+
+        const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
+        const recipients = [...new Set([
+            ...adminJids,
+            ...(ownerNumber ? [ownerNumber + '@s.whatsapp.net'] : [])
+        ])].filter(jid => jid && jid !== sender);
+
+        if (!recipients.length) {
+            return sock.sendMessage(chatId, {
+                text: 'No report recipients are available. Check the group admin list and bot owner configuration.'
+            }, { quoted: message });
+        }
+
+        const reportText =
+            'X — GROUP CONTENT REPORT\n\n' +
+            'Reported account: @' + target.split('@')[0] + '\n' +
+            'Reason: ' + reason + '\n' +
+            'Reported by: @' + String(sender).split('@')[0] + '\n' +
+            'Group: ' + groupName + '\n' +
+            'Group ID: ' + chatId + '\n' +
+            'Message ID: ' + (quotedContext.stanzaId || 'Not available') + '\n\n' +
+            'Review the original group message and take appropriate action under the group rules.';
+
+        const mentions = [...new Set([target, sender])];
+        const results = await Promise.allSettled(recipients.map(jid =>
+            sock.sendMessage(jid, { text: reportText, mentions })
+        ));
+        const sent = results.filter(result => result.status === 'fulfilled').length;
+        if (!sent) {
+            return sock.sendMessage(chatId, {
+                text: 'The report could not be delivered to the group admins or bot owner.'
+            }, { quoted: message });
+        }
+        return sock.sendMessage(chatId, {
+            text: 'Report sent.\n\nReported account: @' + target.split('@')[0] + '\nDelivered to ' + sent + ' admin/owner recipient(s).',
+            mentions: [target]
+        }, { quoted: message });
     }
 };
