@@ -29,7 +29,7 @@ const config = {
     // Links
     channelLink: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbEAzeGBKfi1KRoYGM36',
     telegramPairLink: process.env.TELEGRAM_PAIR_LINK || 'https://t.me/+C2HaJVGB1pxjYzg1',
-    telegramPairEnabled: false,
+    telegramPairEnabled: String(process.env.TELEGRAM_PAIR_ENABLED || 'true').toLowerCase() === 'true',
     telegramPairGroupId: process.env.TELEGRAM_PAIR_GROUP_ID || '-1003854943824',
     telegramOwnerId: process.env.TELEGRAM_OWNER_ID || '5951784848',
     // Telegram BotFather token. Prefer TELEGRAM_BOT_TOKEN in .env; the fallback lets you paste it here if needed.
