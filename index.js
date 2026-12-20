@@ -465,19 +465,10 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    // Keep the legacy connection notice in the bot's own chat.
-                    await QasimDev.sendMessage(botNumber, { text: connectedText });
-
-                    // Interactive controls must go to the owner's separate WhatsApp
-                    // account, not the bot's own self-chat.
-                    const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
-                    if (!ownerNumber) throw new Error('OWNER_NUMBER is missing; cannot send interactive controls.');
-                    const controlJid = `${ownerNumber}@s.whatsapp.net`;
-                    if (controlJid === botNumber) {
-                        throw new Error('OWNER_NUMBER must be a separate WhatsApp account from the connected bot number for interactive buttons.');
-                    }
-                    await sendModeControlPanel(QasimDev, controlJid, connectedText);
-                    printLog('success', `RAFSAN-X mode buttons sent to owner chat: ${controlJid}`);
+                    // Send the connection notice and mode controls to this
+                    // connected WhatsApp session, independent of OWNER_NUMBER.
+                    await sendModeControlPanel(QasimDev, botNumber, connectedText);
+                    printLog('success', `RAFSAN-X mode buttons sent to connected session: ${botNumber}`);
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
