@@ -465,10 +465,18 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    // Send the connection notice and mode controls to this
-                    // connected WhatsApp session, independent of OWNER_NUMBER.
-                    await sendModeControlPanel(QasimDev, botNumber, connectedText);
-                    printLog('success', `RAFSAN-X mode buttons sent to connected session: ${botNumber}`);
+                    // Always send the connection notice as ordinary text first.
+                    // Keep it independent from Native Flow so button-rendering issues
+                    // can never suppress the successful-session notification.
+                    const connectedJid = jidNormalizedUser(QasimDev.user.id);
+                    await QasimDev.sendMessage(connectedJid, { text: connectedText });
+                    printLog('success', `Connection notice sent to connected session: ${connectedJid}`);
+                    try {
+                        await sendModeControlPanel(QasimDev, connectedJid);
+                        printLog('success', `RAFSAN-X mode control card sent to connected session: ${connectedJid}`);
+                    } catch (buttonError) {
+                        printLog('warning', `Connection notice delivered, but mode buttons failed: ${buttonError.message}`);
+                    }
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
