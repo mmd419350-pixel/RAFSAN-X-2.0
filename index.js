@@ -456,7 +456,7 @@ async function startQasimDev() {
 
 🟢 Status : *ACTIVE*
 ⚡ Engine : *FAST & STABLE*
-🧠 Mode   : *SMART*
+🧠 Mode   : *${String(await store.getBotMode() || 'public').toUpperCase()}*
 🕒 Time   : ${new Date().toLocaleString()}
 
 ╭─〔 🤖 BOT READY 〕─╮
@@ -464,7 +464,18 @@ async function startQasimDev() {
 ┃ Your assistant is now online.
 ╰────────────────────╯
 
-👑 *POWERED BY RAFSAN-X*`
+👑 *POWERED BY RAFSAN-X*`,
+                        templateButtons: [
+                            { index: 1, quickReplyButton: { displayText: '❤️ PUBLIC', id: 'rafsan_mode_public' } },
+                            { index: 2, quickReplyButton: { displayText: '🔒 PRIVATE', id: 'rafsan_mode_private' } }
+                        ]
+                    });
+                    await QasimDev.sendMessage(botNumber, {
+                        text: '⚙️ *RAFSAN-X CONTROL PANEL*\nChoose a section:',
+                        templateButtons: [
+                            { index: 1, quickReplyButton: { displayText: '👥 GROUP', id: 'rafsan_section_group' } },
+                            { index: 2, quickReplyButton: { displayText: '🛡️ ADMIN', id: 'rafsan_section_admin' } }
+                        ]
                     });
                 }
                 catch (error) {
