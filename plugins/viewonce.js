@@ -7,11 +7,35 @@ function getContext(message) {
 }
 
 function extractMedia(quoted) {
-    const normalized = normalizeMessageContent(quoted) || quoted || {};
+    let current = quoted || {};
+    let viewOnce = false;
+    for (let depth = 0; depth < 8 && current; depth++) {
+        if (current.viewOnceMessage?.message) {
+            viewOnce = true;
+            current = current.viewOnceMessage.message;
+            continue;
+        }
+        if (current.viewOnceMessageV2?.message) {
+            viewOnce = true;
+            current = current.viewOnceMessageV2.message;
+            continue;
+        }
+        if (current.viewOnceMessageV2Extension?.message) {
+            viewOnce = true;
+            current = current.viewOnceMessageV2Extension.message;
+            continue;
+        }
+        if (current.ephemeralMessage?.message) {
+            current = current.ephemeralMessage.message;
+            continue;
+        }
+        break;
+    }
+    const normalized = normalizeMessageContent(current) || current || {};
     const image = normalized.imageMessage;
     const video = normalized.videoMessage;
-    if (image) return { type: 'image', media: image };
-    if (video) return { type: 'video', media: video };
+    if (image) return { type: 'image', media: image, isViewOnce: viewOnce || image.viewOnce === true };
+    if (video) return { type: 'video', media: video, isViewOnce: viewOnce || video.viewOnce === true };
     return null;
 }
 
@@ -95,7 +119,7 @@ export default {
             }
 
             const target = extractMedia(quoted);
-            if (!target || !target.media?.viewOnce) {
+            if (!target || !target.isViewOnce) {
                 return await sock.sendMessage(chatId, {
                     text: '👁️ Please reply to a *view-once image or video*.'
                 }, { quoted: message });
