@@ -464,37 +464,59 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    const sendNativeQuickReplies = async (jid, bodyText, buttons) => {
-                        const interactive = proto.Message.InteractiveMessage.create({
-                            body: proto.Message.InteractiveMessage.Body.create({ text: bodyText }),
-                            footer: proto.Message.InteractiveMessage.Footer.create({ text: 'RAFSAN-X 2.0 • Select an option' }),
-                            header: proto.Message.InteractiveMessage.Header.create({ title: '⚙️ RAFSAN-X CONTROL PANEL', hasMediaAttachment: false }),
-                            nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
-                                buttons: buttons.map(({ label, id }) => ({
-                                    name: 'quick_reply',
-                                    buttonParamsJson: JSON.stringify({ display_text: label, id })
-                                }))
-                            })
-                        });
-                        const generated = generateWAMessageFromContent(jid, {
-                            viewOnceMessage: {
-                                message: {
-                                    messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
-                                    interactiveMessage: interactive
-                                }
-                            }
-                        }, {});
-                        await QasimDev.relayMessage(generated.key.remoteJid, generated.message, { messageId: generated.key.id });
-                    };
+                    // Always send a readable text control panel first. This remains available
+                    // even if WhatsApp rejects interactive/native-flow messages.
                     await QasimDev.sendMessage(botNumber, { text: connectedText });
-                    await sendNativeQuickReplies(botNumber, 'Choose the bot access mode:', [
-                        { label: '❤️ PUBLIC', id: 'rafsan_mode_public' },
-                        { label: '🔒 PRIVATE', id: 'rafsan_mode_private' }
-                    ]);
-                    await sendNativeQuickReplies(botNumber, 'Choose a command section:', [
-                        { label: '👥 GROUP', id: 'rafsan_section_group' },
-                        { label: '🛡️ ADMIN', id: 'rafsan_section_admin' }
-                    ]);
+                    const controlPanelText = `⚙️ *RAFSAN-X CONTROL PANEL*
+Choose a section:
+
+❤️ PUBLIC  — set mode to public
+🔒 PRIVATE — set mode to private
+👥 GROUP   — show group commands
+🛡️ ADMIN   — show group-admin commands
+
+_If buttons are unavailable, use the matching commands from the bot menu._`;
+                    await QasimDev.sendMessage(botNumber, { text: controlPanelText });
+
+                    try {
+                        const sendNativeQuickReplies = async (jid, bodyText, buttons) => {
+                            const interactive = proto.Message.InteractiveMessage.create({
+                                body: proto.Message.InteractiveMessage.Body.create({ text: bodyText }),
+                                footer: proto.Message.InteractiveMessage.Footer.create({ text: 'RAFSAN-X 2.0 • Select an option' }),
+                                header: proto.Message.InteractiveMessage.Header.create({ title: '⚙️ RAFSAN-X CONTROL PANEL', hasMediaAttachment: false }),
+                                nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
+                                    buttons: buttons.map(({ label, id }) => ({
+                                        name: 'quick_reply',
+                                        buttonParamsJson: JSON.stringify({ display_text: label, id })
+                                    }))
+                                })
+                            });
+                            const generated = generateWAMessageFromContent(jid, {
+                                viewOnceMessage: {
+                                    message: {
+                                        messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
+                                        interactiveMessage: interactive
+                                    }
+                                }
+                            }, {});
+                            await QasimDev.relayMessage(generated.key.remoteJid, generated.message, { messageId: generated.key.id });
+                        };
+                        await sendNativeQuickReplies(botNumber, 'Choose the bot access mode:', [
+                            { label: '❤️ PUBLIC', id: 'rafsan_mode_public' },
+                            { label: '🔒 PRIVATE', id: 'rafsan_mode_private' }
+                        ]);
+                        await sendNativeQuickReplies(botNumber, 'Choose a command section:', [
+                            { label: '👥 GROUP', id: 'rafsan_section_group' },
+                            { label: '🛡️ ADMIN', id: 'rafsan_section_admin' }
+                        ]);
+                        printLog('success', 'RAFSAN-X interactive control buttons sent.');
+                    }
+                    catch (buttonError) {
+                        printLog('error', `Interactive control buttons failed: ${buttonError.stack || buttonError.message}`);
+                        await QasimDev.sendMessage(botNumber, {
+                            text: '⚠️ WhatsApp could not display interactive buttons on this connection. The text control panel above is still available.'
+                        });
+                    }
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
