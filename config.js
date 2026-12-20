@@ -10,9 +10,9 @@ const config = {
     botName: process.env.BOT_NAME || 'RAFSAN-X 2.0',
     botOwner: process.env.BOT_OWNER || 'RAFSAN-X 2.0',
     ownerNumber: process.env.OWNER_NUMBER || '8801787638926',
-    // Local WhatsApp number pairing (set PAIRING_NUMBER in the environment)
-    pairingNumber: process.env.PAIRING_NUMBER || '',
-    // Local WhatsApp number pairing (set PAIRING_NUMBER in the environment)
+    // Optional WhatsApp pairing number. Set PAIRING_NUMBER in the panel environment.
+    // Keep the fallback empty; do not paste a phone number into this JavaScript string.
+    pairingNumber: String(process.env.PAIRING_NUMBER || '').replace(/\\D/g, ''),
     enableLocalPairing: String(process.env.ENABLE_LOCAL_PAIRING || 'true').toLowerCase() === 'true',
     // Sudo users (comma-separated WhatsApp numbers, country code, no +)
     sudoNumbers: (process.env.SUDO_NUMBERS || '8801787638926').split(',').map(n => n.replace(/\D/g, '')).filter(Boolean),
