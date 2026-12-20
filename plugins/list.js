@@ -33,19 +33,18 @@ const MENU_CONTEXT_INFO = {
     forwardedNewsletterMessageInfo: MENU_NEWSLETTER
 };
 const DISPLAY_SHORTCUTS = {
-    antilink: 'anlk', antispam: 'atsm', antistatus: 'ats', antibot: 'atb',
+    antilink: 'anlk', antispam: 'atsm', antistatus: 'ats', antibot: 'atb', antidelete: 'andl',
     antiflood: 'atfl', antimedia: 'atm', antigroupmention: 'agm',
     groupstatus: 'gsts', antipromote: 'apm', antidemote: 'adm',
     kickadmins: 'kads', promoteall: 'pall', demoteall: 'dall',
-    antiaudio: 'ata', adildelete: 'adildel'
+    antiaudio: 'ata', adildelete: 'adldlt'
 };
 function commandLine(command, prefix, marker = '✦') {
     const key = String(command).toLowerCase();
     const registered = commandHandler.commands.get(key);
-    const aliases = [...new Set([
-        ...(DISPLAY_SHORTCUTS[key] ? [DISPLAY_SHORTCUTS[key]] : []),
-        ...(registered?.aliases || [])
-    ])].filter(alias => alias && String(alias).toLowerCase() !== key);
+    const generated = registered?.aliases || [];
+    const oneShortcut = DISPLAY_SHORTCUTS[key] || generated[generated.length - 1] || generated[0];
+    const aliases = oneShortcut && String(oneShortcut).toLowerCase() !== key ? [oneShortcut] : [];
     // Render every shortcut as its own WhatsApp monospace chip.
     // Individual backtick pairs produce separate grey boxed aliases in chat.
     const aliasLine = aliases.length
