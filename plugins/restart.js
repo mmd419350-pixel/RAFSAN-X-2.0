@@ -22,7 +22,7 @@ export default {
     setTimeout(() => {
       // In Docker/Katabump, exiting is the reliable restart signal for the panel daemon.
       if (process.env.KATABUMP || process.env.DOCKER || fs.existsSync('/.dockerenv')) {
-        process.exit(0);
+        process.exit(1);
         return;
       }
       try {
