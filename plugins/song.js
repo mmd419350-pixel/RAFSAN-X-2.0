@@ -2,6 +2,14 @@ import yts from 'yt-search';
 import { resolveYouTubeAudio, cleanFileName, downloadBuffer } from '../lib/mediaDownloaders.js';
 
 async function sendAudio(sock, chatId, message, audio) {
+  if (audio.buffer) {
+    return sock.sendMessage(chatId, {
+      audio: audio.buffer,
+      mimetype: 'audio/mpeg',
+      fileName: audio.filename || `${cleanFileName(audio.title)}.mp3`,
+      ptt: false
+    }, { quoted: message });
+  }
   try {
     await sock.sendMessage(chatId, {
       audio: { url: audio.url },
