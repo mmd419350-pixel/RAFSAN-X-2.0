@@ -1,3 +1,5 @@
+import { sendModeControlPanel } from '../lib/modeButtons.js';
+
 export default {
     command: 'bot',
     aliases: [],
@@ -42,6 +44,6 @@ export default {
 📣 *WhatsApp Channel:* ${context?.config?.channelLink || 'Not configured'}
 
 🤖 ${botName} • Private Session Ready`;
-        await sock.sendMessage(chatId, { text }, { quoted: message });
+        await sendModeControlPanel(sock, chatId, text);
     }
 };
