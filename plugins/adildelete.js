@@ -37,7 +37,7 @@ export default {
             try {
                 await sock.sendMessage(chatId, { delete: targetKey });
                 return sock.sendMessage(chatId, {
-                    text: '✅ Group Status/Story post deletion request sent.'
+                    text: '⚠️ WhatsApp delete request was submitted, but this bot cannot confirm that the Status/Story item was actually removed. WhatsApp may reject deletion of Status items.'
                 }, { quoted: message });
             } catch (error) {
                 return sock.sendMessage(chatId, {
