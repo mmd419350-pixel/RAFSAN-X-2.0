@@ -470,7 +470,7 @@ async function startQasimDev() {
 
                     // Interactive controls must go to the owner's separate WhatsApp
                     // account, not the bot's own self-chat.
-                    const ownerNumber = String(config.ownerNumber || '').replace(/\\D/g, '');
+                    const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
                     if (!ownerNumber) throw new Error('OWNER_NUMBER is missing; cannot send interactive controls.');
                     const controlJid = `${ownerNumber}@s.whatsapp.net`;
                     if (controlJid === botNumber) {
