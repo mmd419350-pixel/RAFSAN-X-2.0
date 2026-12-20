@@ -21,6 +21,7 @@ import { server, PORT } from './lib/server.js';
 import { printLog } from './lib/print.js';
 import { writeErrorLog } from './lib/logger.js';
 import { handleMessages, handleGroupParticipantUpdate, handleStatus, handleCall } from './lib/messageHandler.js';
+import { sendModeControlPanel } from './lib/modeButtons.js';
 import commandHandler from './lib/commandHandler.js';
 import { startAllCloneSessions } from './lib/cloneManager.js';
 import { startTelegramPairBot } from './lib/telegramPair.js';
@@ -464,91 +465,19 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    // Always send a readable text control panel first. This remains available
-                    // even if WhatsApp rejects interactive/native-flow messages.
+                    // Keep the legacy connection notice in the bot's own chat.
                     await QasimDev.sendMessage(botNumber, { text: connectedText });
-                    // Send the control panel to the configured owner chat, not the bot's
-                    // own self-chat. WhatsApp disables quick-reply buttons in self-chat.
-                    const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
+
+                    // Interactive controls must go to the owner's separate WhatsApp
+                    // account, not the bot's own self-chat.
+                    const ownerNumber = String(config.ownerNumber || '').replace(/\\D/g, '');
                     if (!ownerNumber) throw new Error('OWNER_NUMBER is missing; cannot send interactive controls.');
                     const controlJid = `${ownerNumber}@s.whatsapp.net`;
-                    const controlPanelText = `⚙️ *RAFSAN-X CONTROL PANEL*
-
-Tap one of the four buttons below to change the bot mode:
-
-❤️ PUBLIC  — Everyone can use the bot
-🔒 PRIVATE — Only owner and sudo users
-👥 GROUP   — Bot commands in groups only
-🛡️ ADMIN   — Only group admins in groups
-
-_Only the bot owner or sudo users can change this setting._`;
-                    await QasimDev.sendMessage(controlJid, { text: controlPanelText });
-
-                    try {
-                        const sendNativeQuickReplies = async (jid, bodyText, buttons) => {
-                            const interactive = proto.Message.InteractiveMessage.create({
-                                body: proto.Message.InteractiveMessage.Body.create({ text: bodyText }),
-                                footer: proto.Message.InteractiveMessage.Footer.create({ text: 'RAFSAN-X 2.0 • Tap to change mode' }),
-                                header: proto.Message.InteractiveMessage.Header.create({ title: '⚙️ RAFSAN-X CONTROL PANEL', hasMediaAttachment: false }),
-                                nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
-                                    buttons: buttons.map(({ label, id }) =>
-                                        proto.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton.create({
-                                            name: 'quick_reply',
-                                            buttonParamsJson: JSON.stringify({ display_text: label, id })
-                                        })
-                                    ),
-                                    messageParamsJson: '{}',
-                                    messageVersion: 1
-                                })
-                            });
-                            const generated = generateWAMessageFromContent(jid, {
-                                viewOnceMessage: {
-                                    message: {
-                                        messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
-                                        interactiveMessage: interactive
-                                    }
-                                }
-                            }, { userJid: QasimDev.user.id });
-
-                            // WhatsApp requires these binary nodes for native-flow buttons.
-                            const bizNode = {
-                                tag: 'biz',
-                                attrs: {
-                                    actual_actors: '2',
-                                    host_storage: '2',
-                                    privacy_mode_ts: String(Math.floor(Date.now() / 1000) - 77980457)
-                                },
-                                content: [
-                                    {
-                                        tag: 'interactive',
-                                        attrs: { type: 'native_flow', v: '1' },
-                                        content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }]
-                                    },
-                                    { tag: 'quality_control', attrs: { source_type: 'third_party' } }
-                                ]
-                            };
-                            const botNode = { tag: 'bot', attrs: { biz_bot: '1' } };
-                            await QasimDev.relayMessage(jid, generated.message, {
-                                messageId: generated.key.id,
-                                additionalNodes: [botNode, bizNode]
-                            });
-                        };
-                        await sendNativeQuickReplies(controlJid, 'Choose the bot access mode:', [
-                            { label: '❤️ PUBLIC', id: 'rafsan_mode_public' },
-                            { label: '🔒 PRIVATE', id: 'rafsan_mode_private' }
-                        ]);
-                        await sendNativeQuickReplies(controlJid, 'Choose the group access mode:', [
-                            { label: '👥 GROUP', id: 'rafsan_mode_groups' },
-                            { label: '🛡️ ADMIN', id: 'rafsan_mode_admins' }
-                        ]);
-                        printLog('success', `RAFSAN-X interactive mode buttons sent to owner chat: ${controlJid}`);
+                    if (controlJid === botNumber) {
+                        throw new Error('OWNER_NUMBER must be a separate WhatsApp account from the connected bot number for interactive buttons.');
                     }
-                    catch (buttonError) {
-                        printLog('error', `Interactive control buttons failed: ${buttonError.stack || buttonError.message}`);
-                        await QasimDev.sendMessage(controlJid, {
-                            text: '⚠️ WhatsApp could not send the interactive mode buttons. See the Katabump console for the exact error.'
-                        });
-                    }
+                    await sendModeControlPanel(QasimDev, controlJid, connectedText);
+                    printLog('success', `RAFSAN-X mode buttons sent to owner chat: ${controlJid}`);
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
