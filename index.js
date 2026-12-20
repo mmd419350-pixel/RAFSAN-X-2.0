@@ -469,7 +469,7 @@ async function startQasimDev() {
                     await QasimDev.sendMessage(botNumber, { text: connectedText });
                     // Send the control panel to the configured owner chat, not the bot's
                     // own self-chat. WhatsApp disables quick-reply buttons in self-chat.
-                    const ownerNumber = String(config.ownerNumber || '').replace(/\\D/g, '');
+                    const ownerNumber = String(config.ownerNumber || '').replace(/\D/g, '');
                     if (!ownerNumber) throw new Error('OWNER_NUMBER is missing; cannot send interactive controls.');
                     const controlJid = `${ownerNumber}@s.whatsapp.net`;
                     const controlPanelText = `⚙️ *RAFSAN-X CONTROL PANEL*
