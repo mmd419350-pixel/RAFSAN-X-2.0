@@ -19,7 +19,9 @@ export default {
         try { await sock.sendMessage(chatId, { image: { url: audio.thumbnail || video.thumbnail }, caption }, { quoted: message }); }
         catch { await sock.sendMessage(chatId, { text: caption }, { quoted: message }); }
       } else await sock.sendMessage(chatId, { text: caption }, { quoted: message });
-      try {
+      if (audio.buffer) {
+        await sock.sendMessage(chatId, { audio: audio.buffer, mimetype: 'audio/mpeg', fileName: audio.filename || `${cleanFileName(title)}.mp3`, ptt: false }, { quoted: message });
+      } else try {
         await sock.sendMessage(chatId, { audio: { url: audio.url }, mimetype: 'audio/mpeg', fileName: audio.filename || `${cleanFileName(title)}.mp3`, ptt: false }, { quoted: message });
       } catch {
         const buffer = await downloadBuffer(audio.url, { maxContentLength: 55 * 1024 * 1024, maxBodyLength: 55 * 1024 * 1024 });
