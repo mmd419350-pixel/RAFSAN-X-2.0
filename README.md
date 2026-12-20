@@ -123,7 +123,7 @@ npm start
 
 ---
 ─────────────────────────────────────────────────
-OWNER_NUMBER=000000000000        # No + sign
+OWNER_NUMBER=8801703456346        # No + sign
 
 # ── BOT IDENTITY ─────────────────────────────────────────────
 BOT_NAME=Rafsan Talukder
