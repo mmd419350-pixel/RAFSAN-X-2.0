@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { smsg } from './lib/myfunc.js';
 import { compileAll } from './lib/compile.js';
-import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay, proto, generateWAMessageFromContent } from '@whiskeysockets/baileys';
+import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay } from '@whiskeysockets/baileys';
 import NodeCache from 'node-cache';
 import pino from 'pino';
 import config from './config.js';
@@ -21,7 +21,6 @@ import { server, PORT } from './lib/server.js';
 import { printLog } from './lib/print.js';
 import { writeErrorLog } from './lib/logger.js';
 import { handleMessages, handleGroupParticipantUpdate, handleStatus, handleCall } from './lib/messageHandler.js';
-import { sendModeControlPanel } from './lib/modeButtons.js';
 import commandHandler from './lib/commandHandler.js';
 import { startAllCloneSessions } from './lib/cloneManager.js';
 import { startTelegramPairBot } from './lib/telegramPair.js';
@@ -456,7 +455,7 @@ async function startQasimDev() {
 
 🟢 Status : *ACTIVE*
 ⚡ Engine : *FAST & STABLE*
-🧠 Mode   : *${String(await store.getBotMode() || 'public').toUpperCase()}*
+🧠 Mode   : *SMART*
 🕒 Time   : ${new Date().toLocaleString()}
 
 ╭─〔 🤖 BOT READY 〕─╮
@@ -467,15 +466,7 @@ async function startQasimDev() {
 👑 *POWERED BY RAFSAN-X*`;
                     // One interactive card: exact connection notice in the body,
                     // with four separate tappable mode buttons underneath.
-                    const connectedJid = jidNormalizedUser(QasimDev.user.id);
-                    try {
-                        await sendModeControlPanel(QasimDev, connectedJid, connectedText);
-                        printLog('success', `Connection notice and mode buttons sent to connected session: ${connectedJid}`);
-                    } catch (buttonError) {
-                        printLog('warning', `Interactive connection card failed; sending plain-text fallback: ${buttonError.message}`);
-                        await QasimDev.sendMessage(connectedJid, { text: connectedText });
-                        printLog('success', `Plain-text connection notice sent to connected session: ${connectedJid}`);
-                    }
+                    await QasimDev.sendMessage(botNumber, { text: connectedText });
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
