@@ -36,7 +36,7 @@ const config = {
     telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || 'PASTE_YOUR_BOTFATHER_TOKEN_HERE',
     qasimApiKey: process.env.QASIM_API_KEY || 'qasim-dev',
     yoinkuApiKey: process.env.YOINKU_API_KEY || '',
-    updateZipUrl: process.env.UPDATE_URL || 'https://github.com/mmd419350-pixel/RAFSAN-X-2.0/archive/refs/heads/main.zip',
+    updateZipUrl: 'https://github.com/mmd419350-pixel/RAFSAN-X-2.0/archive/refs/heads/main.zip',
     ytChannel: process.env.YT_CHANNEL || 'xafsan',
     // Session
     sessionId: process.env.SESSION_ID || '',
