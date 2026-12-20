@@ -1,5 +1,3 @@
-import { sendModeControlPanel } from '../lib/modeButtons.js';
-
 export default {
     command: 'bot',
     aliases: [],
