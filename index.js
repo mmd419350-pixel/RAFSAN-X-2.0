@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { smsg } from './lib/myfunc.js';
 import { compileAll } from './lib/compile.js';
-import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay } from '@whiskeysockets/baileys';
+import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay, proto, generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import NodeCache from 'node-cache';
 import pino from 'pino';
 import config from './config.js';
@@ -442,8 +442,7 @@ async function startQasimDev() {
                 try {
                     const botNumber = `${QasimDev.user.id.split(':')[0] }@s.whatsapp.net`;
                     const ghostStatus = (ghostMode && ghostMode.enabled) ? '\n👻 Stealth Mode: ACTIVE' : '';
-                    await QasimDev.sendMessage(botNumber, {
-                        text: `╭━━━━━━━━━━━━━━━━━━━━━━╮
+                    const connectedText = `╭━━━━━━━━━━━━━━━━━━━━━━╮
 ┃   ⚡ RAFSAN-X • ONLINE ⚡   ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
@@ -464,19 +463,38 @@ async function startQasimDev() {
 ┃ Your assistant is now online.
 ╰────────────────────╯
 
-👑 *POWERED BY RAFSAN-X*`,
-                        templateButtons: [
-                            { index: 1, quickReplyButton: { displayText: '❤️ PUBLIC', id: 'rafsan_mode_public' } },
-                            { index: 2, quickReplyButton: { displayText: '🔒 PRIVATE', id: 'rafsan_mode_private' } }
-                        ]
-                    });
-                    await QasimDev.sendMessage(botNumber, {
-                        text: '⚙️ *RAFSAN-X CONTROL PANEL*\nChoose a section:',
-                        templateButtons: [
-                            { index: 1, quickReplyButton: { displayText: '👥 GROUP', id: 'rafsan_section_group' } },
-                            { index: 2, quickReplyButton: { displayText: '🛡️ ADMIN', id: 'rafsan_section_admin' } }
-                        ]
-                    });
+👑 *POWERED BY RAFSAN-X*`;
+                    const sendNativeQuickReplies = async (jid, bodyText, buttons) => {
+                        const interactive = proto.Message.InteractiveMessage.create({
+                            body: proto.Message.InteractiveMessage.Body.create({ text: bodyText }),
+                            footer: proto.Message.InteractiveMessage.Footer.create({ text: 'RAFSAN-X 2.0 • Select an option' }),
+                            header: proto.Message.InteractiveMessage.Header.create({ title: '⚙️ RAFSAN-X CONTROL PANEL', hasMediaAttachment: false }),
+                            nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
+                                buttons: buttons.map(({ label, id }) => ({
+                                    name: 'quick_reply',
+                                    buttonParamsJson: JSON.stringify({ display_text: label, id })
+                                }))
+                            })
+                        });
+                        const generated = generateWAMessageFromContent(jid, {
+                            viewOnceMessage: {
+                                message: {
+                                    messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
+                                    interactiveMessage: interactive
+                                }
+                            }
+                        }, {});
+                        await QasimDev.relayMessage(generated.key.remoteJid, generated.message, { messageId: generated.key.id });
+                    };
+                    await QasimDev.sendMessage(botNumber, { text: connectedText });
+                    await sendNativeQuickReplies(botNumber, 'Choose the bot access mode:', [
+                        { label: '❤️ PUBLIC', id: 'rafsan_mode_public' },
+                        { label: '🔒 PRIVATE', id: 'rafsan_mode_private' }
+                    ]);
+                    await sendNativeQuickReplies(botNumber, 'Choose a command section:', [
+                        { label: '👥 GROUP', id: 'rafsan_section_group' },
+                        { label: '🛡️ ADMIN', id: 'rafsan_section_admin' }
+                    ]);
                 }
                 catch (error) {
                     printLog('error', `Failed to send connection message: ${error.message}`);
