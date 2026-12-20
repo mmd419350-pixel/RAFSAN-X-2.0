@@ -464,8 +464,6 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    // One interactive card: exact connection notice in the body,
-                    // with four separate tappable mode buttons underneath.
                     await QasimDev.sendMessage(botNumber, { text: connectedText });
                 }
                 catch (error) {
