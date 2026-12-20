@@ -465,17 +465,16 @@ async function startQasimDev() {
 ╰────────────────────╯
 
 👑 *POWERED BY RAFSAN-X*`;
-                    // Always send the connection notice as ordinary text first.
-                    // Keep it independent from Native Flow so button-rendering issues
-                    // can never suppress the successful-session notification.
+                    // One interactive card: exact connection notice in the body,
+                    // with four separate tappable mode buttons underneath.
                     const connectedJid = jidNormalizedUser(QasimDev.user.id);
-                    await QasimDev.sendMessage(connectedJid, { text: connectedText });
-                    printLog('success', `Connection notice sent to connected session: ${connectedJid}`);
                     try {
-                        await sendModeControlPanel(QasimDev, connectedJid);
-                        printLog('success', `RAFSAN-X mode control card sent to connected session: ${connectedJid}`);
+                        await sendModeControlPanel(QasimDev, connectedJid, connectedText);
+                        printLog('success', `Connection notice and mode buttons sent to connected session: ${connectedJid}`);
                     } catch (buttonError) {
-                        printLog('warning', `Connection notice delivered, but mode buttons failed: ${buttonError.message}`);
+                        printLog('warning', `Interactive connection card failed; sending plain-text fallback: ${buttonError.message}`);
+                        await QasimDev.sendMessage(connectedJid, { text: connectedText });
+                        printLog('success', `Plain-text connection notice sent to connected session: ${connectedJid}`);
                     }
                 }
                 catch (error) {
