@@ -505,9 +505,9 @@ _If buttons are unavailable, use the matching commands from the bot menu._`;
                             { label: '❤️ PUBLIC', id: 'rafsan_mode_public' },
                             { label: '🔒 PRIVATE', id: 'rafsan_mode_private' }
                         ]);
-                        await sendNativeQuickReplies(botNumber, 'Choose a command section:', [
-                            { label: '👥 GROUP', id: 'rafsan_section_group' },
-                            { label: '🛡️ ADMIN', id: 'rafsan_section_admin' }
+                        await sendNativeQuickReplies(botNumber, 'Choose the group access mode:', [
+                            { label: '👥 GROUP', id: 'rafsan_mode_groups' },
+                            { label: '🛡️ ADMIN', id: 'rafsan_mode_admins' }
                         ]);
                         printLog('success', 'RAFSAN-X interactive control buttons sent.');
                     }
