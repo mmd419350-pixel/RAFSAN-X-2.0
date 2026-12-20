@@ -27,14 +27,17 @@ async function hasGitRepo() {
     }
 }
 async function updateViaGit() {
+    const workingTree = String(await run('git status --porcelain')).trim();
+    if (workingTree) {
+        throw new Error('Local files have uncommitted changes. Commit or back them up before updating; no files were overwritten.');
+    }
     const oldRev = String(await run('git rev-parse HEAD').catch(() => 'unknown')).trim();
     await run('git fetch --all --prune');
     const newRev = String(await run('git rev-parse origin/main')).trim();
     const alreadyUpToDate = oldRev === newRev;
     const commits = alreadyUpToDate ? '' : await run(`git log --pretty=format:"%h %s (%an)" ${oldRev}..${newRev}`).catch(() => '');
     const files = alreadyUpToDate ? '' : await run(`git diff --name-status ${oldRev} ${newRev}`).catch(() => '');
-    await run(`git reset --hard ${newRev}`);
-    await run('git clean -fd');
+    if (!alreadyUpToDate) await run('git merge --ff-only origin/main');
     return { oldRev, newRev, alreadyUpToDate, commits, files };
 }
 function downloadFile(url, dest, visited = new Set()) {
