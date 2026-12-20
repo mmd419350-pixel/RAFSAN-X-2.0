@@ -8,7 +8,7 @@ async function writeState(state) {
 }
 export default {
     command: 'adildelete',
-    aliases: ['adildel'],
+    aliases: ['adldlt'],
     category: 'admin',
     description: 'Delete WhatsApp group Status/Story mention cards',
     usage: '.adildelete on|off|status',
@@ -16,7 +16,35 @@ export default {
     adminOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
-        const action = String(args[0] || 'status').toLowerCase();
+        const quotedContext = message?.message?.extendedTextMessage?.contextInfo
+            || message?.message?.imageMessage?.contextInfo
+            || message?.message?.videoMessage?.contextInfo
+            || message?.message?.documentMessage?.contextInfo
+            || {};
+        const action = String(args[0] || (quotedContext.stanzaId ? 'delete' : 'status')).toLowerCase();
+        if (['delete', 'del', 'remove'].includes(action)) {
+            if (!quotedContext.stanzaId || !quotedContext.quotedMessage) {
+                return sock.sendMessage(chatId, {
+                    text: '🧹 Reply directly to the Group Status/Story post, then use `.adildelete` or `.adldlt`.'
+                }, { quoted: message });
+            }
+            const targetKey = {
+                remoteJid: chatId,
+                fromMe: false,
+                id: quotedContext.stanzaId,
+                participant: quotedContext.participant || undefined
+            };
+            try {
+                await sock.sendMessage(chatId, { delete: targetKey });
+                return sock.sendMessage(chatId, {
+                    text: '✅ Group Status/Story post deletion request sent.'
+                }, { quoted: message });
+            } catch (error) {
+                return sock.sendMessage(chatId, {
+                    text: `❌ Could not delete the replied post. Make sure the bot is a group admin and the quoted post is still available.\\n\\n${error?.message || 'Delete failed.'}`
+                }, { quoted: message });
+            }
+        }
         if (!['on', 'off', 'status'].includes(action)) {
             return sock.sendMessage(chatId, { text: '🧹 Use `.adildelete on`, `.adildelete off` or `.adildelete status`.' }, { quoted: message });
         }
